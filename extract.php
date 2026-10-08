@@ -126,6 +126,4 @@ return $extrahierteDaten;
 // echo '</pre>';
 
 
-
-
 <?php
