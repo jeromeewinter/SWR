@@ -40,8 +40,8 @@ function readJsonFile(string $file_name): array
 }
 
 // Liest die Lohndaten und Vermögensaten mit der wiederverwendbaren Funktion aus den dateien heraus und speichert sie in den Variablen
-$income = readJsonFile('Lohndaten.json');
-$wealth = readJsonFile('vermoegensdaten.json');
+$income = readJsonFile('DATA/Lohndaten.json');
+$wealth = readJsonFile('DATA/Vermoegensdaten.json');
 
 // _____________________________________________________________________________________________
 // Liest ein CSV-Datei ein und gibt kopfzeile und rohzeilen zurück
@@ -106,7 +106,7 @@ function readCsvFile(string $file_name, int $metadata_lines = 0): array
 }
 
 // Liest die CSV inklusive ihrer Metadaten und Rohzeilen ein = Funktion ist wiederverwendbar
-$cpi = readCsvFile('Landesindex der Konsumentenpreise.csv', 3);
+$cpi = readCsvFile('DATA/Landesindex der Konsumentenpreise.csv', 3);
 
 // _____________________________________________________________________________________________
 // Daten werden weitergegeben an transform.php
@@ -124,6 +124,3 @@ return $extrahierteDaten;
 // echo '<pre>';
 // print_r($extrahierteDaten);
 // echo '</pre>';
-
-
-<?php

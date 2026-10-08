@@ -62,4 +62,3 @@ $options = [
 // Datenbank auf dem eigenen Rechner. Die Werte dafür stehen dort. Der übrige
 // Code bleibt unverändert – genau dafür stehen die Zugangsdaten in einer
 // eigenen Datei.
-<?php

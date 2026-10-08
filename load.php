@@ -66,4 +66,3 @@ try {
 }
 
 echo count($result) . " Datensätze erfolgreich in die Datenbank geschrieben. </br>";
-<?php

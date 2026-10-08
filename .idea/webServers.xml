@@ -3,7 +3,7 @@
   <component name="WebServers">
     <option name="servers">
       <webServer id="92dec032-f738-4f8f-9a2a-52ec0df32393" name="SWR_IM3" url="http://sl2679.web.hostpoint.ch">
-        <fileTransfer host="sl2679.web.hostpoint.ch" port="21">
+        <fileTransfer rootFolder="/www/swr.inexomit.myhostpoint.ch" host="sl2679.web.hostpoint.ch" port="21">
           <advancedOptions>
             <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
           </advancedOptions>
