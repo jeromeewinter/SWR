@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swiss Wealth Report</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+</head>
+<body>
+<!-- gemeinsame Schere: goldene Klinge = Top 1 %, violette Klinge = untere Hälfte -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="scGold" fill="#e7b566" d="M67.2726,234.1626c3.7727,3.2043,9.4285,2.7441,12.633-1.0284,3.2044-3.7728,2.7437-9.4292-1.0291-12.6336-3.7728-3.2042-9.4285-2.743-12.6329,1.0298-3.2041,3.7727-2.7434,9.4278,1.029,12.6322ZM71.1075,244.6346c-3.8548-.2725-6.7807-2.2872-8.3164-4.0885-4.0237-3.4242-6.0943-6.9225-6.5312-10.5968-.4365-3.673.7702-7.4415,3.1272-11.3828,2.4007-4.014,6.3041-6.2255,10.2973-8.3358,4.0228-2.126,8.1416-4.1537,11.2199-7.7777,3.0605-3.6034,3.7778-7.5266,4.5831-11.5146.8024-3.9738,1.6934-8.004,5.2188-11.5615,1.6995-1.7148,3.448-2.9277,5.1662-3.7443,16.151-12.0914,40.8115-30.173,62.3486-45.151,10.7751-7.4935,20.7739-14.2135,28.5351-19.0194,3.8795-2.4022,7.2077-4.3308,9.7979-5.6389,1.2944-.6537,2.4136-1.1573,3.3298-1.4871.898-.3232,1.6607-.5026,2.2163-.4507l.9865.0921-.7426.6556-93.9857,82.9713c-5.123,5.4268-11.0827,13.0499-18.8309,22.1724-1.856,2.1855-2.2795,4.1937-2.0859,6.185.1986,2.0413,1.0352,4.0463,1.7594,6.2888.7143,2.2119,1.2931,4.5985.8548,7.2528-.4397,2.6614-1.891,5.5359-5.1224,8.7554-5.164,5.1447-9.9316,6.6509-13.8255,6.3757Z"/>
+    <path id="scPurple" fill="#806a8b" d="M58.5131,126.6281c3.2044-3.7726,8.8609-4.2334,12.6336-1.0291,3.7727,3.2044,4.2334,8.8608,1.0291,12.6336-3.2044,3.7728-8.8608,4.2336-12.6336,1.0291-3.7727-3.2044-4.2335-8.8608-1.0291-12.6336ZM60.6028,115.6748c-3.7599.8928-6.3212,3.3545-7.5451,5.3805-3.4165,4.0304-4.8937,7.8175-4.73,11.5141.1637,3.6952,1.9644,7.2187,4.9282,10.7267,3.0187,3.5726,7.2286,5.1231,11.5107,6.5594,4.3138,1.4469,8.7065,2.7812,12.3308,5.8593,3.6034,3.0605,4.9461,6.8159,6.3863,10.621,1.435,3.7915,2.9665,7.6244,7.0211,10.5645,1.9546,1.4172,3.8764,2.3311,5.7041,2.8588,17.895,9.318,45.1568,23.1701,68.8341,34.4649,11.8458,5.6508,22.8004,10.664,31.2371,14.1504,4.2171,1.7427,7.8136,3.1072,10.5813,3.9788,1.3831.4355,2.5691.7515,3.5266.9286.9384.1736,1.7201.2272,2.2601.0861l.9585-.2506-.839-.5268-106.1752-66.6662c-5.9338-4.5261-13.0487-11.0842-22.1712-18.8324-2.1853-1.8563-2.9282-3.7695-3.0594-5.7659-.1344-2.0466.3666-4.1604.7184-6.4907.3469-2.2984.5318-4.7471-.3304-7.2955-.8646-2.5551-2.7619-5.1568-6.4719-7.8109-5.9286-4.2411-10.8771-4.9559-14.6751-4.0541Z"/>
+  </defs>
+</svg>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Schweiz · Einkommen 1933–2024 · Vermögen 1980–2024</p>
+      <h1>SWISS<br>WEALTH<br>REP<span class="o-coin">O<img src="assets/coin.png" alt="" aria-hidden="true" width="600" height="600"></span>RT</h1>
+    </div>
+    <p class="dek">Wie haben sich Löhne und Vermögen der <strong>unteren Hälfte</strong>, der <strong>Top 10 %</strong> und des <strong>obersten 1 %</strong> entwickelt? Scrolle durch neun Jahrzehnte. Die Schere zeigt, um welchen Faktor das oberste Prozent der unteren Hälfte voraus ist.</p>
+  </div>
+</header>
+
+<!-- TEIL 1: LOHN -->
+<div class="titlewrap"><div class="part"><b>Teil 1: Der Lohn</b><span>Einkommen vor Steuern, pro Kopf, 1933–2024</span></div></div>
+<main class="wrap">
+  <div class="scrolly" id="scrollyA">
+    <div class="stage" id="stageA"></div>
+    <div class="steps">
+      <section class="step" data-from="1933" data-to="1933">
+        <div class="card">
+          <p class="span">1933</p>
+          <h3>Wer arbeitet, kommt vorwärts</h3>
+          <p>Wir vergleichen drei Gruppen der erwachsenen Bevölkerung: die <span class="c-b50">untere Hälfte</span>, die <span class="c-t10">Top 10 %</span> und das <span class="c-t1">oberste 1 %</span>. Alle Werte sind Durchschnitte pro Kopf.</p>
+          <p>1933 verdient das oberste Prozent im Schnitt <span class="num">285'748 Fr.</span>, die untere Hälfte <span class="num">7'573 Fr.</span> Das ist der Faktor 38. Die Frage für die nächsten neun Jahrzehnte: Was verändert diesen Abstand?</p>
+        </div>
+      </section>
+      <section class="step" data-from="1933" data-to="1945">
+        <div class="card">
+          <p class="span">1933 – 1945</p>
+          <h3>Krise und Krieg</h3>
+          <p>Wirtschaftskrise und Zweiter Weltkrieg drücken alle Einkommen. Das <span class="c-t1">oberste 1 %</span> verliert rund 40 %, die <span class="c-b50">untere Hälfte</span> rund 23 %.</p>
+          <p>Weil oben mehr wegbricht, schliesst sich die Schere ein Stück: 1945 liegt der Faktor bei 29.</p>
+        </div>
+      </section>
+      <section class="step" data-from="1945" data-to="1973">
+        <div class="card">
+          <p class="span">1945 – 1973</p>
+          <h3>Der Aufstieg durch Arbeit</h3>
+          <p>Nach dem Krieg wachsen die Löhne kräftig. Die <span class="c-b50">untere Hälfte</span> steigt von <span class="num">5'811</span> auf <span class="num">33'377 Fr.</span>, fast auf das Sechsfache. Das <span class="c-t1">oberste 1 %</span> wächst auf knapp das Vierfache.</p>
+          <p>In diesen 28 Jahren stimmt die Geschichte vom Aufstieg: Wer mitarbeitet, profitiert. Die Schere schliesst sich auf Faktor 20. Der Lohn scheint der Schlüssel zu sein.</p>
+        </div>
+      </section>
+      <section class="step" data-from="1973" data-to="1990">
+        <div class="card">
+          <p class="span">1973 – 1990</p>
+          <h3>Die Kurve flacht ab</h3>
+          <p>Mit der Ölkrise endet das Wachstum. In 17 Jahren steigt das Einkommen der <span class="c-b50">unteren Hälfte</span> um 7 %, das der <span class="c-t10">Top 10 %</span> um 7 % und das des <span class="c-t1">obersten 1 %</span> um 13 %.</p>
+          <p>Der Abstand bleibt bei etwa Faktor 20. Den tiefsten Wert erreicht er 1979 mit 19.6.</p>
+        </div>
+      </section>
+      <section class="step" data-from="1990" data-to="2024">
+        <div class="card">
+          <p class="span">1990 – 2024</p>
+          <h3>Mehr auf dem Lohnzettel, gleiche Kaufkraft</h3>
+          <p>Auf dem Lohnzettel steht heute ein viel höherer Betrag als früher. Die Preise sind aber mitgestiegen. Die Kurven in dieser Grafik sind teuerungsbereinigt und zeigen, was man sich leisten kann.</p>
+          <p>Seit 1990 wächst die Kaufkraft der <span class="c-b50">unteren Hälfte</span> um 16 %, das sind 0.4 % pro Jahr. Bei den <span class="c-t10">Top 10 %</span> sind es 25 %, beim <span class="c-t1">obersten 1 %</span> 22 %. Seit 2000 liegen die drei Gruppen bei +9 %, +5 % und −3 %.</p>
+        </div>
+      </section>
+      <section class="step" data-from="2024" data-to="2024">
+        <div class="card">
+          <p class="span">2024</p>
+          <h3>Der Lohn öffnet die Schere nicht</h3>
+          <p>2024 verdient das <span class="c-t1">oberste 1 %</span> <span class="num">928'093 Fr.</span>, die <span class="c-b50">untere Hälfte</span> <span class="num">41'411 Fr.</span> Der Faktor ist 22. Das ist fast derselbe Abstand wie 1980 (21) und tiefer als der Höchstwert von 31 im Jahr 2006.</p>
+          <p>Wäre der Lohn der Hebel für Reichtum, müsste die Schere heute weit offen sein. Sie ist es nicht. Auch ganz oben ist die Kaufkraft seit Jahren kaum gewachsen.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- UNTERBRUCH -->
+<section class="break wrap" aria-labelledby="breakTitle">
+  <div class="break-in">
+    <div>
+      <p class="kicker">Ein Einwand</p>
+      <h2 id="breakTitle">Wer arbeitet, <s>wird reich</s>?</h2>
+      <p>Die Erzählung kennen alle: Leistung lohnt sich, wer sich anstrengt, kommt voran. Die Lohndaten zeigen, dass die Lohnschere seit fünfzig Jahren kaum aufgeht. Der Abstand entsteht woanders.</p>
+      <p class="claim">Jeder zweite Vermögensfranken in der Schweiz ist <em>geerbt</em>.</p>
+      <p class="src">Aussage in der NZZ unter Verweis auf den Ökonomen Marius Brülhart (Universität Lausanne), zitiert von <a href="https://www.20min.ch/story/viele-erbschaften-so-kamen-die-superreichen-in-der-schweiz-zu-ihren-millionen-103152954" target="_blank" rel="noopener">20 Minuten</a>, 22. Juli 2024. Es gibt keine amtliche Erbschaftsstatistik, der Wert ist eine Schätzung.</p>
+    </div>
+    <div class="waffle-box">
+      <div class="waffle" id="waffle" role="img" aria-label="100 Vermögensfranken, davon 50 geerbt"></div>
+      <div class="waffle-leg"><span><i class="gift"></i>50 Fr. geerbt</span><span><i></i>50 Fr. selbst erarbeitet</span></div>
+    </div>
+    <p class="break-next">Wir schauen noch einmal auf dieselben drei Gruppen, diesmal auf ihr Vermögen, ab 1980.</p>
+  </div>
+</section>
+
+<!-- TEIL 2: VERMÖGEN -->
+<div class="titlewrap"><div class="part"><b>Teil 2: Das Vermögen</b><span>Nettovermögen, pro Kopf, 1980–2024</span></div></div>
+<section class="wrap">
+  <div class="scrolly" id="scrollyB">
+    <div class="stage" id="stageB"></div>
+    <div class="steps">
+      <section class="step" data-from="1980" data-to="1980">
+        <div class="card">
+          <p class="span">1980</p>
+          <h3>Dieselben Gruppen, ein anderes Mass</h3>
+          <p>1980 besitzt das <span class="c-t1">oberste 1 %</span> im Schnitt <span class="num">6.5 Mio. Fr.</span>, die <span class="c-b50">untere Hälfte</span> <span class="num">30'003 Fr.</span> Der Faktor ist 217.</p>
+          <p>Im selben Jahr liegt der Abstand beim Einkommen bei 21. Vermögen verteilt sich also zehnmal ungleicher als Lohn.</p>
+        </div>
+      </section>
+      <section class="step" data-from="1980" data-to="2000">
+        <div class="card">
+          <p class="span">1980 – 2000</p>
+          <h3>Der Abstand verdoppelt sich ohne Lohnsprung</h3>
+          <p>Das Vermögen des <span class="c-t1">obersten 1 %</span> verdoppelt sich auf <span class="num">13 Mio. Fr.</span> (+100 %). Sein Einkommen steigt im selben Zeitraum um 35 %. Die <span class="c-b50">untere Hälfte</span> legt beim Vermögen um 40 % zu, auf <span class="num">41'965 Fr.</span></p>
+          <p>Der Faktor beim Vermögen steigt bis 2000 auf 310.</p>
+        </div>
+      </section>
+      <section class="step" data-from="2000" data-to="2013">
+        <div class="card">
+          <p class="span">2000 – 2013</p>
+          <h3>Die Krise trifft den Lohn, nicht das Vermögen</h3>
+          <p>2008 bricht das Einkommen des <span class="c-t1">obersten 1 %</span> um 21 % ein, auf <span class="num">787'033 Fr.</span> Sein Vermögen fällt im selben Jahr nur um 2 %.</p>
+          <p>Bis 2013 erholt es sich auf <span class="num">15.7 Mio. Fr.</span> Das Vermögen steht oben als Polster, der Lohn schwankt.</p>
+        </div>
+      </section>
+      <section class="step" data-from="2013" data-to="2024">
+        <div class="card">
+          <p class="span">2013 – 2024</p>
+          <h3>Vermögen wächst, Lohn bleibt</h3>
+          <p>Seit 1980 hat sich das Vermögen des <span class="c-t1">obersten 1 %</span> mehr als verdreifacht (+245 %). Sein Einkommen stieg im selben Zeitraum um 31 %. Bei der <span class="c-b50">unteren Hälfte</span> sind es +77 % beim Vermögen und +24 % beim Einkommen.</p>
+          <p>Die untere Grafik zeigt beides indexiert auf 1980 = 100. Die durchgezogenen Linien, das Vermögen, ziehen den gestrichelten, dem Einkommen, davon.</p>
+        </div>
+      </section>
+      <section class="step" data-from="2024" data-to="2024">
+        <div class="card">
+          <p class="span">2024</p>
+          <h3>Der Abstand heute</h3>
+          <p>Das <span class="c-t1">oberste 1 %</span> besitzt <span class="num">22.4 Mio. Fr.</span> pro Kopf, die <span class="c-t10">Top 10 %</span> <span class="num">4.5 Mio. Fr.</span>, die <span class="c-b50">untere Hälfte</span> <span class="num">53'010 Fr.</span> Der Faktor ist 423.</p>
+          <span class="big">8.5×</span>
+          <p>Das oberste Prozent der Bevölkerung besitzt insgesamt 8.5-mal so viel wie die gesamte untere Hälfte. 1980 war es das 4.3-Fache. Ihm gehört zudem die Hälfte des Vermögens der Top 10 %.</p>
+          <p class="fine">Rechenbeispiel: Um auf das Durchschnittsvermögen des obersten Prozents zu kommen, müsste die untere Hälfte rund 540 Jahre lang ihr gesamtes Durchschnittseinkommen sparen, ohne Steuern und Lebenshaltungskosten.</p>
+        </div>
+      </section>
+      <section class="step" data-from="2024" data-to="2024">
+        <div class="card">
+          <p class="span">2024 · Rechenbeispiel</p>
+          <h3>Vermögen arbeitet für sich</h3>
+          <p>Wer viel besitzt, legt an und lebt vom Ertrag. Wie viel das ausmacht, hängt von der Rendite ab. Stelle sie ein:</p>
+          <div class="rate-row"><label for="rate">Rendite pro Jahr</label><input class="rate" id="rate" type="range" min="1" max="6" step="0.5" value="3"><output class="rate-out" id="rateOut" for="rate">3 %</output></div>
+          <div class="tbl-scroll">
+            <table class="mini">
+              <thead><tr><th>Gruppe</th><th>Vermögen</th><th>Ertrag/Jahr</th><th>Einkommen</th></tr></thead>
+              <tbody>
+              <tr><td class="c-b50">Untere Hälfte</td><td>53'010</td><td id="y-b50">1'590</td><td>41'411</td></tr>
+              <tr><td class="c-t10">Top 10 %</td><td>4'476'598</td><td id="y-t10">134'298</td><td>282'765</td></tr>
+              <tr><td class="c-t1">Top 1 %</td><td>22'439'915</td><td id="y-t1">673'197</td><td>928'093</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine" style="margin-top:10px">Bei <span id="rateTxt">3 %</span> bringt das Vermögen des obersten Prozents <span class="num" id="rateMult">16-mal</span> so viel pro Jahr ein, wie die untere Hälfte im Schnitt verdient. Beispielrechnung vor Steuern, die Rendite ist angenommen, nicht gemessen.</p>
+        </div>
+      </section>
+      <section class="step" data-from="2024" data-to="2024">
+        <div class="card">
+          <p class="span">2024 · Erbschaften</p>
+          <h3>Wer erbt, startet vorne</h3>
+          <p>In der Schweiz werden pro Jahr rund <span class="num">100 Mrd. Fr.</span> vererbt, schätzt Marius Brülhart. Zwei Drittel der Erbsumme gehen an 10 % der Erbenden (Brülhart und Martínez, Berner Steuerdaten, 2025).</p>
+          <p>Bei den 300 Reichsten der Schweiz stammt je nach Jahr 60 bis 80 % des Vermögens aus Erbschaften (Martínez und Baselgia, 1989–2020).</p>
+          <p>Eine schwedische Langzeitstudie (2023) zeigt, wie sich das fortsetzt: Kleine Erbschaften werden meist rasch ausgegeben, grosse oft angelegt. So wächst Vermögen weiter, ohne dass jemand dafür arbeitet.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- FAZIT -->
+<section class="wrap">
+  <div class="fazit">
+    <h2>Seit 1980 im Vergleich</h2>
+    <p class="lead">Beim Einkommen sind alle drei Gruppen ähnlich langsam gewachsen. Beim Vermögen hat das oberste Prozent pro Kopf rund <strong>15.9 Mio. Fr.</strong> zugelegt, die untere Hälfte <strong>23'007 Fr.</strong></p>
+    <div class="tbl-wrap">
+      <table class="big-t">
+        <caption>Einkommen</caption>
+        <thead><tr><th>Gruppe</th><th>1980</th><th>2024</th><th>Veränderung</th></tr></thead>
+        <tbody>
+        <tr><td class="c-b50">Untere Hälfte</td><td>33'284</td><td>41'411</td><td class="up">+24 %</td></tr>
+        <tr><td class="c-t10">Top 10 %</td><td>213'893</td><td>282'765</td><td class="up">+32 %</td></tr>
+        <tr><td class="c-t1">Top 1 %</td><td>706'013</td><td>928'093</td><td class="up">+31 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap">
+      <table class="big-t">
+        <caption>Vermögen</caption>
+        <thead><tr><th>Gruppe</th><th>1980</th><th>2024</th><th>Veränderung</th></tr></thead>
+        <tbody>
+        <tr><td class="c-b50">Untere Hälfte</td><td>30'003</td><td>53'010</td><td class="up">+77 %</td></tr>
+        <tr><td class="c-t10">Top 10 %</td><td>1'594'868</td><td>4'476'598</td><td class="up">+181 %</td></tr>
+        <tr><td class="c-t1">Top 1 %</td><td>6'509'985</td><td>22'439'915</td><td class="up">+245 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="todo">
+    <h2>Und jetzt?</h2>
+    <p class="lead">Der Lohn bewegt wenig, das Vermögen viel. Wer den Abstand verkleinern will, muss deshalb bei Vermögen und Erbschaften ansetzen. Darüber entscheiden die Stimmberechtigten.</p>
+    <div class="act">
+      <h3>Mitentscheiden</h3>
+      <p>Steuern sind in der Schweiz eine Sache von Abstimmungen und Wahlen. Auf Bundesebene gibt es keine Erbschaftssteuer, in den meisten Kantonen sind direkte Nachkommen befreit.</p>
+      <p>Die Volksinitiative «Für eine Zukunft» wollte das ändern und wurde am 30. November 2025 klar abgelehnt (<a href="https://www.srf.ch/news/abstimmungen-vom-30-november-erbschaftssteuer-scheitert-klar" target="_blank" rel="noopener">SRF</a>). Kantonale und eidgenössische Vorlagen zum Thema kommen wieder.</p>
+    </div>
+    <div class="act">
+      <h3>Mitreden</h3>
+      <p>Politik entsteht in Parteien, Gewerkschaften, Vereinen und am Küchentisch. Wer die Zahlen kennt, kann dort mitreden: Nicht der Lohn, sondern das Vermögen trennt die Gruppen.</p>
+      <p>Initiativen unterschreiben, Vorlagen lesen und abstimmen sind die direkten Wege.</p>
+    </div>
+    <div class="act">
+      <h3>Genauer hinschauen</h3>
+      <p>Es gibt keine amtliche Erbschaftsstatistik, und viele Vermögensdaten sind Schätzungen. Bessere Daten wären für jede Seite der Debatte ein Gewinn.</p>
+    </div>
+    <div class="objections">
+      <h3>Was Kritiker einwenden</h3>
+      <ul>
+        <li>Vermögende könnten in Kantone mit tieferen Steuern oder ins Ausland ziehen.</li>
+        <li>Bei Familienunternehmen könnte eine Erbschaftssteuer die Nachfolge erschweren.</li>
+        <li>Vermögen stamme aus bereits versteuertem Einkommen, eine Erbschaftssteuer belaste es ein zweites Mal.</li>
+        <li>Die Kantone erheben bereits Vermögenssteuern.</li>
+      </ul>
+      <p class="fine">Befürworter halten dagegen, Erbschaften seien Vermögenszuwachs ohne eigene Leistung und deshalb steuerbar. Beide Seiten argumentieren mit Wirkungen, die sich je nach Ausgestaltung der Steuer stark unterscheiden.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="source">
+    <p>Quelle Einkommen und Vermögen: World Inequality Database (WID), Schweiz. Durchschnittliches Einkommen vor Steuern (aptinc) und durchschnittliches Nettovermögen (ahweal) pro Kopf, Erwachsene ab 20 Jahren, Einkommen und Vermögen von Paaren je hälftig aufgeteilt. Die Beträge sind Franken in konstanten Preisen, wie von der WID geliefert (Teuerung bereits abgezogen). Die Top 10 % schliessen das oberste 1 % ein. Vor 1980 liegen Einkommenswerte meist nur für jedes zweite Jahr vor, Lücken sind linear verbunden. Die Werte ab 2023 sowie viele Vermögensjahre sind Schätzungen der WID mit tiefer Datenqualität. Die Kaufkraft nach Abzug von Miete und Krankenkassenprämien ist in diesen Daten nicht enthalten.</p>
+    <p>Eigene Berechnungen: Faktor = Durchschnitt Top 1 % geteilt durch Durchschnitt untere Hälfte. «8.5-mal so viel» = Durchschnitt Top 1 % × 1 % der Bevölkerung geteilt durch Durchschnitt untere Hälfte × 50 %. Der Öffnungswinkel der Schere wächst mit der Wurzel des Faktors, damit auch kleine Abstände sichtbar bleiben. Die Skala der Einkommensgrafik ist anfangs logarithmisch: Gleiche Steigung bedeutet gleiches prozentuales Wachstum.</p>
+    <p>Quellen Erbschaften: <a href="https://www.20min.ch/story/viele-erbschaften-so-kamen-die-superreichen-in-der-schweiz-zu-ihren-millionen-103152954" target="_blank" rel="noopener">20 Minuten</a> (Anteil geerbter Vermögensfranken, NZZ/Brülhart), <a href="https://www.srf.ch/news/erbschaften-in-der-schweiz-wie-vererbte-vermoegen-die-ungleichheit-beeinflussen" target="_blank" rel="noopener">SRF</a> (Erbsumme, Verteilung auf Erbende, schwedische Studie), <a href="https://www.watson.ch/wirtschaft/schweiz/225905078-die-vererbte-ungleichheit-was-die-zahlen-wirklich-zeigen" target="_blank" rel="noopener">watson</a> (Studie von Martínez und Baselgia, CESifo Working Paper 10993).</p>
+  </div>
+</footer>
+
+<script>
+  /* Münze auf die Tintenmitte des O ausrichten (unabhängig von den Schriftmetriken) */
+  (function () {
+    const span = document.querySelector("h1 .o-coin");
+    if (!span) return;
+    const img = span.querySelector("img");
+    function place() {
+      const cs = getComputedStyle(span);
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = cs.fontWeight + " " + parseFloat(cs.fontSize) + "px " + cs.fontFamily;
+      const m = ctx.measureText("O");
+      if (m.fontBoundingBoxDescent == null || !span.firstChild) return;
+      const r = document.createRange();
+      r.setStart(span.firstChild, 0); r.setEnd(span.firstChild, 1);
+      const rr = r.getBoundingClientRect(), sr = span.getBoundingClientRect();
+      const baseline = rr.bottom - m.fontBoundingBoxDescent;
+      const centre = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+      img.style.top = (centre - sr.top) + "px";
+    }
+    place();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    window.addEventListener("resize", place);
+  })();
+</script>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
