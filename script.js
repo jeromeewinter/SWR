@@ -76,7 +76,7 @@ function showStatus(html) {
 
     const STAGES = [
         {
-            id: "A", y0: 1933, y1: 2024, ticks: [1940, 1960, 1980, 2000, 2020], factor: "inc", scale: "log", alt: false,
+            id: "A", y0: 1933, y1: 2024, ticks: [1940, 1960, 1980, 2000, 2020], factor: "inc", scale: "lin", alt: false,
             mode: "Abstand beim Einkommen", what: "verdient",
             panels: [{ type: "money", title: "Einkommen", sub: "vor Steuern, pro Kopf, Fr., teuerungsbereinigt", series: moneySeries("inc"), lin: 1200000, logMin: 4000, logMax: 1500000 }]
         },
@@ -121,23 +121,7 @@ function showStatus(html) {
           <div class="plot"><svg role="img" aria-label="Liniendiagramm ${p.title}"></svg></div>
         </div>`).join("")}
     </div>`;
-        // Skala-Umschalter in die erste Geldgrafik
-        if (hasMoney) {
-            const first = st.el.querySelector(".panel");
-            const tools = document.createElement("div");
-            tools.className = "chart-tools";
-            tools.innerHTML = `<p class="scale-note">${st.scale === "log" ? "Logarithmisch: gleiche Steigung = gleiches Wachstum in %" : "Linear: der absolute Abstand in Franken"}</p>
-      <div class="scale" role="group" aria-label="Skala"><button type="button" data-m="lin" aria-pressed="${st.scale === "lin"}">Linear</button><button type="button" data-m="log" aria-pressed="${st.scale === "log"}">Logarithmisch</button></div>`;
-            first.querySelector(".chart-head").after(tools);
-            first.style.gridTemplateRows = "auto auto minmax(0,1fr)";
-            tools.addEventListener("click", e => {
-                const b = e.target.closest("button"); if (!b) return;
-                st.scale = b.dataset.m;
-                tools.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-                tools.querySelector(".scale-note").textContent = st.scale === "log" ? "Logarithmisch: gleiche Steigung = gleiches Wachstum in %" : "Linear: der absolute Abstand in Franken";
-                st.dirty = true;
-            });
-        }
+        // Die Diagramme zeigen nur noch die lineare Darstellung; das Umschalten wurde entfernt.
         st.yearEl = st.el.querySelector(".year");
         st.modeEl = st.el.querySelector(".mode");
         st.factorEl = st.el.querySelector(".factorV");
