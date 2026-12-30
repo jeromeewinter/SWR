@@ -1,6 +1,6 @@
 /* Einstieg des Swiss Wealth Report, vollständig vom Scrollen gesteuert:
-   1. Die Schere ist zu und öffnet sich.
-   2. Offen fährt sie der Linie entlang nach links, Noten und Münzen kommen nach.
+   1. Die Schere ist zu.
+   2. Sie fährt der Linie entlang nach links und öffnet sich dabei langsam, Noten und Münzen kommen nach.
    3. Der Titel scrollt weg, die Schere dreht sich um 180° und landet in der ersten Grafik.
       Dort übernimmt die Schere aus script.js (window.introTarget). */
 {
@@ -21,8 +21,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---- Einstellungen ---- */
-  const OPEN_UNTIL = 0.22;  // bis zu diesem Anteil der Strecke öffnet sich die Schere
-  const MOVE_FROM = 0.15;   // ab hier fährt sie los
+  const OPEN_UNTIL = 0.95;  // die Schere öffnet sich langsam und ist erst hier, kurz vor dem Ende der Linie, ganz offen
+  const MOVE_FROM = 0.04;   // ab hier fährt sie los
   const COIN_TURN = -180;   // Drehung der Münze im O, in Grad
   const BOX_TRAVEL = 535;   // Weg des Textkastens von oben, in Entwurfseinheiten
   const COIN_SIZE = 64;
@@ -112,7 +112,7 @@
     const track = intro.offsetHeight - introStage.offsetHeight;
     const top = intro.getBoundingClientRect().top;
 
-    /* Teil 1 und 2: öffnen, dann fahren */
+    /* Teil 1 und 2: fahren und dabei öffnen */
     const p = still || track < 1 ? 1 : clamp(-top / track);
     const open = ease(clamp(p / OPEN_UNTIL));
     const move = clamp((p - MOVE_FROM) / (1 - MOVE_FROM));
