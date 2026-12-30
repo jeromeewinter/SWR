@@ -1,6 +1,6 @@
 console.log("js verbunden");
 
-const responseInc = await fetch("https://swr.inexomit.myhostpoint.ch/unload.php?category=inc");
+const responseInc = await fetch("https://swr.inexomit.myhostpoint.ch/unload.php?category=inc_value");
 console.log("Response:", responseInc);
 
 if (!responseInc.ok) {
@@ -34,7 +34,7 @@ new Chart(incChart, {
     },
 });
 
-const responseWlth = await fetch("https://swr.inexomit.myhostpoint.ch/unload.php?category=wlth");
+const responseWlth = await fetch("https://swr.inexomit.myhostpoint.ch/unload.php?category=wlth_value");
 
 console.log("Response:", responseWlth);
 
