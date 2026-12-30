@@ -79,12 +79,12 @@ function showStatus(html) {
     // indexMax: Index, bei dem die Schere ganz offen steht (4000 = 40× so viel wie die untere Hälfte).
     const STAGES = [
         {
-            id: "A", y0: 1933, y1: 2024, ticks: [1940, 1960, 1980, 2000, 2020], factor: "inc", scale: "lin", alt: false,
+            id: "A", y0: 1933, y1: 2024, ticks: [1940, 1960, 1980, 2000, 2020], factor: "inc", scale: "lin",
             verb: "verdiente", indexMax: 4000,
             title: "Einkommen", sub: "vor Steuern, pro Kopf, Fr., teuerungsbereinigt", series: moneySeries("inc"), lin: 1200000, step: 300000, logMin: 2000, logMax: 3000000
         },
         {
-            id: "B", y0: 1980, y1: 2024, ticks: [1980, 1990, 2000, 2010, 2020], factor: "wea", scale: "lin", alt: true,
+            id: "B", y0: 1980, y1: 2024, ticks: [1980, 1990, 2000, 2010, 2020], factor: "wea", scale: "lin",
             verb: "besass", indexMax: 45000,
             title: "Vermögen", sub: "netto, pro Kopf, Fr.", series: moneySeries("wea"), lin: 25000000, step: 5000000, logMin: 20000, logMax: 30000000
         }
@@ -122,7 +122,6 @@ function showStatus(html) {
         st.fig = q(".fig"); st.plotEl = q(".plot"); st.bladesEl = q(".blades");
         st.blade = { t1: q(".blades .bl-t1"), t10: q(".blades .bl-t10"), b50: q(".blades .bl-b50") };
         st.lblTop = q(".lblTop"); st.lblBot = q(".lblBot");
-        if (st.alt) { st.fWea = q(".fWea"); st.fInc = q(".fInc"); }
         st.targetYear = st.y0; st.curYear = st.y0; st.dirty = true;
     }
     /* ---- Index: untere Hälfte = feste Basis 100 ---- */
@@ -224,10 +223,6 @@ function showStatus(html) {
         st.yearEl.textContent = Math.round(yr);
         st.xT1.textContent = times(index.t1);
         st.xT10.textContent = times(index.t10);
-        if (st.alt) {
-            st.fWea.textContent = times(index.t1);
-            st.fInc.textContent = times(indexAt("inc", yr).t1);
-        }
     }
 
     /* ---- Scroll → Jahr ---- */
