@@ -1,23 +1,32 @@
-const API = "https://swr.inexomit.myhostpoint.ch/unload.php?category=";
-const CATS = { inc: { b50: "inc_value_fifty", t10: "inc_value_ten", t1: "inc_value_one" }, wea: { b50: "wlth_value_fifty", t10: "wlth_value_ten", t1: "wlth_value_one" } };
+// Datenquelle: die beiden WID-Dateien im Ordner DATA. Das ä kann je nach System
+// unterschiedlich gespeichert sein (macOS / Linux), darum beide Schreibweisen.
+const SOURCES = {
+    inc: { files: ["Lohndaten.json"], b50: "aptinc_p0p50_992_j", t10: "aptinc_p90p100_992_j", t1: "aptinc_p99p100_992_j" },
+    wea: { files: ["Verm\u00f6gensdaten.json", "Vermo\u0308gensdaten.json"], b50: "ahweal_p0p50_992_j", t10: "ahweal_p90p100_992_j", t1: "ahweal_p99p100_992_j" }
+};
+async function loadJson(files) {
+    let status = "";
+    for (const f of files) {
+        const res = await fetch("DATA/" + encodeURIComponent(f));
+        if (res.ok) return res.json();
+        status = res.status;
+    }
+    throw new Error("HTTP " + status + " bei DATA/" + files[0]);
+}
 async function loadData() {
-    const out = { inc: {}, wea: {} };
-    const jobs = [["inc", "inc_value"], ["wea", "wlth_value"]].map(async ([k, cat]) => {
-        const res = await fetch(API + cat);
-        if (!res.ok) throw new Error("HTTP " + res.status + " bei " + cat);
-        const rows = await res.json();
+    const out = {};
+    await Promise.all(Object.entries(SOURCES).map(async ([k, src]) => {
+        const raw = await loadJson(src.files);
+        out[k] = {};
         for (const g of ["b50", "t10", "t1"]) {
-            // Zeilen ohne echten Wert (null, leer, 0) sind Lücken in der Reihe und werden übersprungen,
-            // sonst fällt die Linie in jedem fehlenden Jahr auf null.
-            out[k][g] = rows
-                .filter(r => r.category === CATS[k][g] && r.value !== null && r.value !== "" && r.year !== null)
-                .map(r => [Number(r.year), Number(r.value)])
-                .filter(r => isFinite(r[0]) && isFinite(r[1]) && r[1] > 0)
+            // Zeilen ohne echten Wert sind Lücken in der Reihe und werden übersprungen
+            out[k][g] = raw[src[g]][0].CH.values
+                .filter(r => r.v !== null && Number(r.v) > 0)
+                .map(r => [Number(r.y), Math.round(Number(r.v))])
                 .sort((a, b) => a[0] - b[0]);
-            if (out[k][g].length < 5) throw new Error("Zu wenige Daten für " + CATS[k][g]);
+            if (out[k][g].length < 5) throw new Error("Zu wenige Daten für " + src[g]);
         }
-    });
-    await Promise.all(jobs);
+    }));
     return out;
 }
 function showStatus(html) {
@@ -32,8 +41,8 @@ function showStatus(html) {
     try {
         D = await loadData();
     } catch (e) {
-        console.error("Daten konnten nicht aus der Datenbank geladen werden:", e);
-        showStatus("<b>Daten konnten nicht geladen werden.</b><br>Die Datenbank unter swr.inexomit.myhostpoint.ch ist nicht erreichbar oder liefert keine gültigen Daten.<br><small>" + String(e.message || e) + "</small>");
+        console.error("Daten konnten nicht geladen werden:", e);
+        showStatus("<b>Daten konnten nicht geladen werden.</b><br>Die Dateien im Ordner DATA fehlen oder sind ungültig.<br><small>" + String(e.message || e) + "</small>");
         return;
     }
     const G = [
@@ -66,18 +75,17 @@ function showStatus(html) {
 
     /* ---- Datenreihen ---- */
     const moneySeries = key => G.map(g => ({ cls: g.k, label: g.name, dash: false, data: D[key][g.k], f: fmt }));
-    // logMax / logMin ist in beiden Teilen 1500: So bedeutet gleiche Öffnung der Schere überall denselben Faktor.
     // scale: "lin" oder "log". Achse, Linien und Schere richten sich beide danach.
     const STAGES = [
         {
-            id: "A", y0: 1933, y1: 2024, ticks: [1940, 1960, 1980, 2000, 2020], factor: "inc", scale: "log", alt: false,
+            id: "A", y0: 1933, y1: 2024, ticks: [1940, 1960, 1980, 2000, 2020], factor: "inc", scale: "lin", alt: false,
             mode: "Abstand beim Einkommen", what: "verdient",
-            title: "Einkommen", sub: "pro Kopf, Fr., teuerungsbereinigt, logarithmisch", series: moneySeries("inc"), lin: 1200000, step: 300000, logMin: 2000, logMax: 3000000
+            title: "Einkommen", sub: "vor Steuern, pro Kopf, Fr., teuerungsbereinigt", series: moneySeries("inc"), lin: 1200000, step: 300000, logMin: 2000, logMax: 3000000
         },
         {
-            id: "B", y0: 1980, y1: 2024, ticks: [1980, 1990, 2000, 2010, 2020], factor: "wea", scale: "log", alt: true,
+            id: "B", y0: 1980, y1: 2024, ticks: [1980, 1990, 2000, 2010, 2020], factor: "wea", scale: "lin", alt: true,
             mode: "Abstand beim Vermögen", what: "besitzt",
-            title: "Vermögen", sub: "netto, pro Kopf, Fr., logarithmisch", series: moneySeries("wea"), lin: 25000000, step: 5000000, logMin: 20000, logMax: 30000000
+            title: "Vermögen", sub: "netto, pro Kopf, Fr.", series: moneySeries("wea"), lin: 25000000, step: 5000000, logMin: 20000, logMax: 30000000
         }
     ];
 
@@ -89,7 +97,7 @@ function showStatus(html) {
         st.el.innerHTML = `
     <div class="when">
       <div class="year">${st.y0}</div>
-      <div class="mode">${st.mode}</div>
+      <div class="mode">${st.mode}: <span class="gap">–</span></div>
     </div>
     <div class="chart-head">
       <h2>${st.title}<small>${st.sub}</small></h2>
@@ -110,7 +118,7 @@ function showStatus(html) {
     </div>
     ${st.alt ? `<div class="factor-alt"><div><span>Faktor Vermögen</span><span class="fWea">–</span></div><div><span>Faktor Einkommen</span><span class="fInc">–</span></div></div>` : ""}`;
         const q = c => st.el.querySelector(c);
-        st.yearEl = q(".year"); st.factorEl = q(".factorV"); st.noteEl = q(".factor-note");
+        st.yearEl = q(".year"); st.gapEl = q(".gap"); st.factorEl = q(".factorV"); st.noteEl = q(".factor-note");
         st.lv = [...st.el.querySelectorAll(".lv")];
         st.fig = q(".fig"); st.plotEl = q(".plot"); st.threadEl = q(".threads"); st.bladesEl = q(".blades");
         st.blade = { t1: q(".blades .bl-t1"), t10: q(".blades .bl-t10"), b50: q(".blades .bl-b50") };
@@ -128,7 +136,7 @@ function showStatus(html) {
     const PX = 107.6, PY = 176.6;
     const BLADE = { t1: { a: -37.26, len: 120 }, t10: { a: -3.2, len: 124.2 }, b50: { a: 28.07, len: 120.1 } };
     const REACH = 1.7;    // Platz für Klinge und Griff, in Klingenlängen
-    const SPAN = 1.9;     // Höhe des Graphen in Klingenlängen: So reichen die Klingen auch bei grösstem Abstand an beide Linien
+    const SPAN = 1.72;    // Höhe des Graphen in Klingenlängen: So reichen die Klingen auch bei grösstem Abstand an beide Linien
     function measure(st) {
         const W = st.el.clientWidth, small = window.innerWidth <= 900;
         const cs = getComputedStyle(st.el);
@@ -216,6 +224,7 @@ function showStatus(html) {
             .map(([k, at, dir]) => `<path class="thread ${k}" d="${thread(tips[k], x0 - 5, y[k], at, dir)}"/>`).join("");
 
         st.yearEl.textContent = Math.round(yr);
+        st.gapEl.textContent = fmt(valAt(D[st.factor].t1, yr) - valAt(D[st.factor].b50, yr)) + " Fr.";
         const fm = Math.round(ratio(st.factor, yr));
         st.factorEl.textContent = fm + "×";
         st.noteEl.textContent = `Eine Person aus dem obersten Prozent ${st.what} im Schnitt so viel wie ${fm} Personen aus der unteren Hälfte zusammen.`;

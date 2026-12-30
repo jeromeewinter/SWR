@@ -73,6 +73,7 @@
     .fig { grid-area: fig; display: block; width: 100%; overflow: visible; }
     .year { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: clamp(48px, 5.4vw, 76px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
     .mode { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .gap { color: var(--ink); text-transform: none; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .bl-t1 { fill: var(--t1); } .bl-t10 { fill: var(--t10); } .bl-b50 { fill: var(--b50); }
     .tiplabel { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .02em; fill: var(--ink); }
     .factor { display: flex; align-items: baseline; gap: 8px; }
