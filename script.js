@@ -115,7 +115,6 @@ function showStatus(html) {
         <span>so viel wie die <em class="k-b50">untere Hälfte</em>,</span>
         <span>das <em class="k-t10">Top 10%</em> <b class="xT10 k-t10">–</b> so viel.</span>
       </p>
-      ${st.alt ? `<div class="factor-alt"><p>Top 1% zu unterer Hälfte</p><div><span>Vermögen</span><span class="fWea">–</span></div><div><span>Einkommen</span><span class="fInc">–</span></div></div>` : ""}
     </div>`;
         const q = c => st.el.querySelector(c);
         st.yearEl = q(".year"); st.xT1 = q(".xT1"); st.xT10 = q(".xT10");
