@@ -66,27 +66,18 @@ function showStatus(html) {
 
     /* ---- Datenreihen ---- */
     const moneySeries = key => G.map(g => ({ cls: g.k, label: g.name, dash: false, data: D[key][g.k], f: fmt }));
-    const idx = (type, g) => D.wea[g].map(([y]) => [y, valAt(D[type][g], y) / valAt(D[type][g], 1980) * 100]);
-    const indexSeries = [
-        { cls: "t1",  label: "Top 1 % Vermögen",       dash: false, data: idx("wea", "t1"),  f: v => Math.round(v) },
-        { cls: "t1",  label: "Top 1 % Einkommen",      dash: true,  data: idx("inc", "t1"),  f: v => Math.round(v) },
-        { cls: "b50", label: "Untere Hälfte Vermögen",  dash: false, data: idx("wea", "b50"), f: v => Math.round(v) },
-        { cls: "b50", label: "Untere Hälfte Einkommen", dash: true,  data: idx("inc", "b50"), f: v => Math.round(v) }
-    ];
-
+    // logMax / logMin ist in beiden Teilen 1500: So bedeutet gleiche Öffnung der Schere überall denselben Faktor.
+    // scale: "lin" oder "log". Achse, Linien und Schere richten sich beide danach.
     const STAGES = [
         {
             id: "A", y0: 1933, y1: 2024, ticks: [1940, 1960, 1980, 2000, 2020], factor: "inc", scale: "log", alt: false,
             mode: "Abstand beim Einkommen", what: "verdient",
-            panels: [{ type: "money", title: "Einkommen", sub: "vor Steuern, pro Kopf, Fr., teuerungsbereinigt", series: moneySeries("inc"), lin: 1200000, logMin: 4000, logMax: 1500000 }]
+            title: "Einkommen", sub: "pro Kopf, Fr., teuerungsbereinigt, logarithmisch", series: moneySeries("inc"), lin: 1200000, step: 300000, logMin: 2000, logMax: 3000000
         },
         {
-            id: "B", y0: 1980, y1: 2024, ticks: [1980, 1990, 2000, 2010, 2020], factor: "wea", scale: "lin", alt: true,
+            id: "B", y0: 1980, y1: 2024, ticks: [1980, 1990, 2000, 2010, 2020], factor: "wea", scale: "log", alt: true,
             mode: "Abstand beim Vermögen", what: "besitzt",
-            panels: [
-                { type: "money", title: "Vermögen", sub: "netto, pro Kopf, Fr.", series: moneySeries("wea"), lin: 25000000, logMin: 20000, logMax: 30000000 },
-                { type: "index", title: "Wachstum seit 1980", sub: "1980 = 100", series: indexSeries, max: 400 }
-            ]
+            title: "Vermögen", sub: "netto, pro Kopf, Fr., logarithmisch", series: moneySeries("wea"), lin: 25000000, step: 5000000, logMin: 20000, logMax: 30000000
         }
     ];
 
@@ -95,130 +86,143 @@ function showStatus(html) {
         st.el = document.getElementById("stage" + st.id);
         st.root = document.getElementById("scrolly" + st.id);
         st.steps = [...st.root.querySelectorAll(".step")];
-        const hasMoney = st.panels.some(p => p.type === "money");
         st.el.innerHTML = `
-    <div class="shear">
+    <div class="when">
       <div class="year">${st.y0}</div>
       <div class="mode">${st.mode}</div>
-      <svg class="scissors" viewBox="30 62 240 232" role="img" aria-label="Schere, deren Öffnung den Abstand zwischen dem obersten 1 % und der unteren Hälfte zeigt">
-        <use class="gTop" href="#scGold"/>
-        <use class="gBot" href="#scPurple"/>
-        <circle class="pin" cx="107.6" cy="176.6" r="5"/>
-        <text class="tiplabel lblTop" text-anchor="end" style="fill:var(--ink)"><tspan style="fill:#e7b566">●</tspan> Top 1 %</text>
-        <text class="tiplabel lblBot" text-anchor="end" style="fill:var(--ink)"><tspan style="fill:#806a8b">●</tspan> Untere Hälfte</text>
-      </svg>
+    </div>
+    <div class="chart-head">
+      <h2>${st.title}<small>${st.sub}</small></h2>
+      <div class="legend">${st.series.map(s => `<span><i class="sw ${s.cls}"></i>${s.label} <em class="lv">–</em></span>`).join("")}</div>
+    </div>
+    <svg class="fig" role="img" aria-label="Liniendiagramm ${st.title}. Links davon eine Schere mit drei Klingen, deren Spitzen auf der Höhe der drei Linien stehen: Top 1 %, Top 10 % und untere Hälfte.">
+      <g class="plot"></g>
+      <g class="threads"></g>
+      <g class="blades"><use class="bl-t1" href="#scGold"/><use class="bl-b50" href="#scPurple"/><use class="bl-t10" href="#scRed"/></g>
+      <g class="tips">
+        <text class="tiplabel lblTop" text-anchor="end"><tspan style="fill:var(--t1)">●</tspan> Top 1 %</text>
+        <text class="tiplabel lblBot" text-anchor="end"><tspan style="fill:var(--b50)">●</tspan> Untere Hälfte</text>
+      </g>
+    </svg>
+    <div class="facts">
       <div class="factor"><b class="factorV">–</b><span>so viel</span></div>
       <p class="factor-note"></p>
-      ${st.alt ? `<div class="factor-alt"><div class="altWea"><span>Vermögen</span><span class="fWea">–</span></div><div class="altInc"><span>Einkommen</span><span class="fInc">–</span></div></div>` : ""}
     </div>
-    <div class="charts" style="grid-template-rows: repeat(${st.panels.length}, minmax(0,1fr))${hasMoney ? " " : ""}">
-      ${st.panels.map((p, i) => `
-        <div class="panel">
-          <div class="chart-head">
-            <h2>${p.title}<small>${p.sub}</small></h2>
-            <div class="legend${p.series.length > 3 ? " legend4" : ""}">${p.series.map(s => `<span><i class="sw ${s.cls}${s.dash ? " dashed" : ""}"></i>${s.label} <em class="lv">–</em></span>`).join("")}</div>
-          </div>
-          <div class="plot"><svg role="img" aria-label="Liniendiagramm ${p.title}"></svg></div>
-        </div>`).join("")}
-    </div>`;
-        // Skala-Umschalter in die erste Geldgrafik
-        if (hasMoney) {
-            const first = st.el.querySelector(".panel");
-            const tools = document.createElement("div");
-            tools.className = "chart-tools";
-            tools.innerHTML = `<p class="scale-note">${st.scale === "log" ? "Logarithmisch: gleiche Steigung = gleiches Wachstum in %" : "Linear: der absolute Abstand in Franken"}</p>
-      <div class="scale" role="group" aria-label="Skala"><button type="button" data-m="lin" aria-pressed="${st.scale === "lin"}">Linear</button><button type="button" data-m="log" aria-pressed="${st.scale === "log"}">Logarithmisch</button></div>`;
-            first.querySelector(".chart-head").after(tools);
-            first.style.gridTemplateRows = "auto auto minmax(0,1fr)";
-            tools.addEventListener("click", e => {
-                const b = e.target.closest("button"); if (!b) return;
-                st.scale = b.dataset.m;
-                tools.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-                tools.querySelector(".scale-note").textContent = st.scale === "log" ? "Logarithmisch: gleiche Steigung = gleiches Wachstum in %" : "Linear: der absolute Abstand in Franken";
-                st.dirty = true;
-            });
-        }
-        st.yearEl = st.el.querySelector(".year");
-        st.modeEl = st.el.querySelector(".mode");
-        st.factorEl = st.el.querySelector(".factorV");
-        st.noteEl = st.el.querySelector(".factor-note");
-        st.gTop = st.el.querySelector(".gTop"); st.gBot = st.el.querySelector(".gBot");
-        st.lblTop = st.el.querySelector(".lblTop"); st.lblBot = st.el.querySelector(".lblBot");
-        st.panelEls = [...st.el.querySelectorAll(".panel")].map((el, i) => ({
-            svg: el.querySelector("svg"), lv: [...el.querySelectorAll(".lv")], spec: st.panels[i]
-        }));
-        if (st.alt) { st.fWea = st.el.querySelector(".fWea"); st.fInc = st.el.querySelector(".fInc"); st.altWea = st.el.querySelector(".altWea"); st.altInc = st.el.querySelector(".altInc"); }
-        st.targetYear = st.y0; st.curYear = st.y0; st.curAngle = 0; st.dirty = true;
+    ${st.alt ? `<div class="factor-alt"><div><span>Faktor Vermögen</span><span class="fWea">–</span></div><div><span>Faktor Einkommen</span><span class="fInc">–</span></div></div>` : ""}`;
+        const q = c => st.el.querySelector(c);
+        st.yearEl = q(".year"); st.factorEl = q(".factorV"); st.noteEl = q(".factor-note");
+        st.lv = [...st.el.querySelectorAll(".lv")];
+        st.fig = q(".fig"); st.plotEl = q(".plot"); st.threadEl = q(".threads"); st.bladesEl = q(".blades");
+        st.blade = { t1: q(".blades .bl-t1"), t10: q(".blades .bl-t10"), b50: q(".blades .bl-b50") };
+        st.lblTop = q(".lblTop"); st.lblBot = q(".lblBot");
+        if (st.alt) { st.fWea = q(".fWea"); st.fInc = q(".fInc"); }
+        st.targetYear = st.y0; st.curYear = st.y0; st.dirty = true;
     }
-
-    /* ---- Schere ---- */
-    /* Geometrie der Schere (aus dem SVG gemessen): Drehpunkt, Winkel und Länge der Klingenspitzen */
-    const PX = 107.6, PY = 176.6, RREF = 430;
-    const GOLD = { a: -37.26, len: 120.0 }, PURPLE = { a: 28.07, len: 120.1 };
-    const MAXA = PURPLE.a - GOLD.a, BIS = (GOLD.a + PURPLE.a) / 2;
     const ratio = (type, yr) => {
         const b = valAt(D[type].b50, yr), t = valAt(D[type].t1, yr);
         return b ? t / b : null;
     };
-    const angleFor = f => Math.sqrt(Math.min(1, f / RREF)) * MAXA;
-    function setScissors(st, angle) {
-        const ag = BIS - angle / 2, ap = BIS + angle / 2;
-        st.gTop.setAttribute("transform", `rotate(${(ag - GOLD.a).toFixed(2)} ${PX} ${PY})`);
-        st.gBot.setAttribute("transform", `rotate(${(ap - PURPLE.a).toFixed(2)} ${PX} ${PY})`);
-        const tip = (blade, al) => [PX + blade.len * Math.cos(al * Math.PI / 180), PY + blade.len * Math.sin(al * Math.PI / 180)];
-        const [gx, gy] = tip(GOLD, ag), [qx, qy] = tip(PURPLE, ap);
-        st.lblTop.setAttribute("x", (gx + 8).toFixed(1)); st.lblTop.setAttribute("y", (gy - 12).toFixed(1));
-        st.lblBot.setAttribute("x", (qx + 8).toFixed(1)); st.lblBot.setAttribute("y", (qy + 24).toFixed(1));
+
+    /* ---- Geometrie: Schere und Graph teilen sich ein SVG und eine y-Achse ---- */
+    // Drehpunkt der Schere sowie Winkel und Länge der Klingen, wie in den SVG-Pfaden gezeichnet
+    const PX = 107.6, PY = 176.6;
+    const BLADE = { t1: { a: -37.26, len: 120 }, t10: { a: -3.2, len: 124.2 }, b50: { a: 28.07, len: 120.1 } };
+    const REACH = 1.7;    // Platz für Klinge und Griff, in Klingenlängen
+    const SPAN = 1.9;     // Höhe des Graphen in Klingenlängen: So reichen die Klingen auch bei grösstem Abstand an beide Linien
+    function measure(st) {
+        const W = st.el.clientWidth, small = window.innerWidth <= 900;
+        const cs = getComputedStyle(st.el);
+        const others = [...st.el.children].filter(e => e !== st.fig);
+        // Zeilen über und unter dem Graphen
+        const head = Math.max(others[0].offsetHeight, others[1].offsetHeight), foot = Math.max(...others.slice(2).map(e => e.offsetHeight));
+        const m = { t: 14, b: 40, r: small ? 60 : 56 };
+        const free = st.el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - head - foot - 2 * parseFloat(cs.rowGap) - m.t - m.b;
+        const x0 = Math.round(W * (small ? 0.5 : 0.48));            // hier steht die y-Achse
+        const h = Math.max(90, Math.min(free, (x0 - 30) / REACH * SPAN));
+        const len = h / SPAN;
+        st.geo = { small, W, H: h + m.t + m.b, m, h, x0, x1: W - m.r, len, px: x0 - Math.max(26, x0 * 0.08) - len };
+        st.fig.setAttribute("viewBox", `0 0 ${W} ${st.geo.H}`);
+        st.fig.style.height = st.geo.H + "px";
+    }
+    const logTicks = (min, max) => { const t = []; for (let e = 3; e <= 8; e++) for (const m of [1, 3]) { const v = m * 10 ** e; if (v >= min && v <= max) t.push(v); } return t; };
+    function yOf(st, v) {
+        const { m, h } = st.geo;
+        if (st.scale === "lin") return m.t + h - v / st.lin * h;
+        const a = Math.log10(st.logMin), b = Math.log10(st.logMax);
+        return m.t + h - (Math.log10(Math.max(v, st.logMin)) - a) / (b - a) * h;
     }
 
-    /* ---- Graphen ---- */
-    const logTicks = (min, max) => { const t = []; for (let e = 3; e <= 8; e++) for (const m of [1, 3]) { const v = m * 10 ** e; if (v >= min && v <= max) t.push(v); } return t; };
-    function drawPanel(st, pe, yr) {
-        const p = pe.spec, svg = pe.svg;
-        const W = svg.clientWidth || 600, H = svg.clientHeight || 160;
-        const m = { l: p.type === "index" ? 38 : 58, r: 14, t: 10, b: 22 };
-        const iw = Math.max(10, W - m.l - m.r), ih = Math.max(10, H - m.t - m.b);
-        const x = y => m.l + (y - st.y0) / (st.y1 - st.y0) * iw;
-        let yS, ticks, fmtT = fmtTick;
-        if (p.type === "index") {
-            yS = v => m.t + ih - v / p.max * ih; ticks = [0, 100, 200, 300, 400]; fmtT = String;
-        } else if (st.scale === "lin") {
-            yS = v => m.t + ih - v / p.lin * ih; ticks = [0, 1, 2, 3, 4].map(i => p.lin / 4 * i);
-        } else {
-            const a = Math.log10(p.logMin), b = Math.log10(p.logMax);
-            yS = v => m.t + ih - (Math.log10(Math.max(v, p.logMin)) - a) / (b - a) * ih; ticks = logTicks(p.logMin, p.logMax);
+    /* ---- Schere: Jede Spitze steht auf der Höhe ihres Werts im Graphen ---- */
+    const sin = a => Math.sin(a * Math.PI / 180), cos = a => Math.cos(a * Math.PI / 180);
+    function drawScissors(st, y) {
+        const { px, len } = st.geo, s = len / 120;
+        const py = (y.t1 + y.b50) / 2;      // Drehpunkt in der Mitte zwischen oberster und unterster Spitze
+        st.pin = { x: px, y: py, s };
+        st.pose = {};
+        st.bladesEl.setAttribute("transform", `translate(${px.toFixed(2)} ${py.toFixed(2)}) scale(${s.toFixed(4)}) translate(${-PX} ${-PY})`);
+        const tips = {};
+        for (const k of ["t1", "t10", "b50"]) {
+            const L = BLADE[k].len * s;
+            const a = Math.asin(Math.max(-0.98, Math.min(0.98, (y[k] - py) / L))) * 180 / Math.PI;
+            st.pose[k] = a;
+            st.blade[k].setAttribute("transform", `rotate(${(a - BLADE[k].a).toFixed(2)} ${PX} ${PY})`);
+            tips[k] = [px + L * cos(a), py + L * sin(a)];
         }
+        st.lblTop.setAttribute("x", (tips.t1[0] + 6).toFixed(1)); st.lblTop.setAttribute("y", (tips.t1[1] - 14).toFixed(1));
+        st.lblBot.setAttribute("x", (tips.b50[0] + 6).toFixed(1)); st.lblBot.setAttribute("y", (tips.b50[1] + 25).toFixed(1));
+        return tips;
+    }
+    // Faden von der Klingenspitze zur Achse, leicht gewellt mit einer kleinen Schlaufe
+    function thread([x, y], xEnd, yEnd, at, dir) {
+        const d = xEnd - x, r = Math.min(5, d * 0.07), wave = Math.min(5, d * 0.05), n = 60;
+        let p = "";
+        for (let i = 0; i <= n; i++) {
+            const t = i / n, f = Math.min(1, Math.max(0, (t - at + 0.13) / 0.26)) * 2 * Math.PI;
+            const X = x + d * t + r * Math.sin(f) * 1.6, Y = y + (yEnd - y) * t + dir * (wave * Math.sin(2 * Math.PI * t) - r * (1 - Math.cos(f)));
+            p += (i ? "L" : "M") + X.toFixed(1) + " " + Y.toFixed(1);
+        }
+        return p;
+    }
+
+    /* ---- Graph ---- */
+    function render(st, yr) {
+        const { small, m, h, x0, x1 } = st.geo, base = m.t + h;
+        const x = y => x0 + (y - st.y0) / (st.y1 - st.y0) * (x1 - x0);
+        const ticks = st.scale === "lin" ? Array.from({ length: st.lin / st.step + 1 }, (_, i) => st.step * i) : logTicks(st.logMin, st.logMax);
         let s = `<g class="ax">`;
         for (const t of ticks) {
-            const ty = yS(t).toFixed(1);
-            s += `<line class="${t === (p.type === "index" ? 100 : -1) ? "base" : ""}" x1="${m.l}" x2="${m.l + iw}" y1="${ty}" y2="${ty}"/><text x="${m.l - 8}" y="${ty}" dy="0.32em" text-anchor="end">${fmtT(t)}</text>`;
+            const ty = yOf(st, t).toFixed(1);
+            s += `<line x1="${x0}" x2="${x1}" y1="${ty}" y2="${ty}"/><text x="${x1 + 8}" y="${ty}" dy="0.32em">${fmtTick(t)}</text>`;
         }
-        for (const d of st.ticks) s += `<text x="${x(d).toFixed(1)}" y="${m.t + ih + 16}" text-anchor="middle">${d}</text>`;
-        s += `</g><line class="cursor" x1="${x(yr).toFixed(1)}" x2="${x(yr).toFixed(1)}" y1="${m.t}" y2="${m.t + ih}"/>`;
-        p.series.forEach((se, i) => {
+        for (const d of st.ticks.filter((_, i) => !small || i % 2 === 0)) s += `<text x="${x(d).toFixed(1)}" y="${base + 18}" text-anchor="${d === st.y0 ? "start" : "middle"}">${d}</text>`;
+        s += `<path class="base" d="M${x0} ${m.t}V${base}H${x1}"/></g><line class="cursor" x1="${x(yr).toFixed(1)}" x2="${x(yr).toFixed(1)}" y1="${m.t}" y2="${base}"/>`;
+        const y = {};
+        let lines = "", dots = "", guides = "";
+        st.series.forEach((se, i) => {
             const end = valAt(se.data, yr);
-            pe.lv[i].textContent = end == null ? "–" : se.f(end);
-            if (end == null) return;
+            st.lv[i].textContent = se.f(end);
+            const Y = y[se.cls] = yOf(st, end);
             const pts = se.data.filter(q => q[0] <= yr && q[0] >= st.y0);
             if (!pts.length || pts[pts.length - 1][0] < yr) pts.push([yr, end]);
-            const d = pts.map((q, j) => (j ? "L" : "M") + x(q[0]).toFixed(1) + " " + yS(q[1]).toFixed(1)).join("");
-            s += `<path class="ln ${se.cls}${se.dash ? " dash" : ""}" d="${d}"/><circle class="dot ${se.cls}" cx="${x(yr).toFixed(1)}" cy="${yS(end).toFixed(1)}" r="${se.dash ? 3 : 4}"/>`;
+            const d = pts.map((q, j) => (j ? "L" : "M") + x(q[0]).toFixed(1) + " " + yOf(st, q[1]).toFixed(1)).join("");
+            guides += `<line class="guide ${se.cls}" x1="${x0}" x2="${x(yr).toFixed(1)}" y1="${Y.toFixed(1)}" y2="${Y.toFixed(1)}"/>`;
+            lines += `<path class="ln ${se.cls}" d="${d}"/>`;
+            dots += `<circle class="dot ${se.cls}" cx="${x0}" cy="${Y.toFixed(1)}" r="4"/><circle class="dot ${se.cls}" cx="${x(yr).toFixed(1)}" cy="${Y.toFixed(1)}" r="4"/>`;
         });
-        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-        svg.innerHTML = s;
-    }
+        st.plotEl.innerHTML = s + guides + lines + dots;
 
-    function render(st, yr, angle) {
+        const tips = drawScissors(st, y);
+        st.threadEl.innerHTML = [["t1", 0.62, 1], ["t10", 0.4, 1], ["b50", 0.55, -1]]
+            .map(([k, at, dir]) => `<path class="thread ${k}" d="${thread(tips[k], x0 - 5, y[k], at, dir)}"/>`).join("");
+
         st.yearEl.textContent = Math.round(yr);
-        const fm = ratio(st.factor === "inc" ? "inc" : "wea", yr);
-        st.factorEl.textContent = Math.round(fm) + "×";
-        st.noteEl.textContent = `Eine Person aus dem obersten Prozent ${st.what} im Schnitt so viel wie ${Math.round(fm)} Personen aus der unteren Hälfte zusammen.`;
+        const fm = Math.round(ratio(st.factor, yr));
+        st.factorEl.textContent = fm + "×";
+        st.noteEl.textContent = `Eine Person aus dem obersten Prozent ${st.what} im Schnitt so viel wie ${fm} Personen aus der unteren Hälfte zusammen.`;
         if (st.alt) {
-            st.fWea.textContent = Math.round(ratio("wea", yr)) + "×";
+            st.fWea.textContent = fm + "×";
             st.fInc.textContent = Math.round(ratio("inc", yr)) + "×";
         }
-        setScissors(st, angle);
-        st.panelEls.forEach(pe => drawPanel(st, pe, yr));
     }
 
     /* ---- Scroll → Jahr ---- */
@@ -247,14 +251,10 @@ function showStatus(html) {
         for (const st of STAGES) {
             const r = st.root.getBoundingClientRect();
             if (r.bottom < -200 || r.top > window.innerHeight + 200) continue;
-            const ta = angleFor(ratio(st.factor === "inc" ? "inc" : "wea", st.curYear));
-            if (st.dirty || Math.abs(st.targetYear - st.curYear) > 0.005 || Math.abs(ta - st.curAngle) > 0.05) {
+            if (st.dirty || Math.abs(st.targetYear - st.curYear) > 0.005) {
                 if (reduce) st.curYear = st.targetYear;
                 else { st.curYear += (st.targetYear - st.curYear) * 0.14; if (Math.abs(st.targetYear - st.curYear) < 0.005) st.curYear = st.targetYear; }
-                const tgt = angleFor(ratio(st.factor === "inc" ? "inc" : "wea", st.curYear));
-                if (reduce) st.curAngle = tgt;
-                else { st.curAngle += (tgt - st.curAngle) * 0.1; if (Math.abs(tgt - st.curAngle) < 0.05) st.curAngle = tgt; }
-                render(st, st.curYear, st.curAngle);
+                render(st, st.curYear);
                 st.dirty = false;
             }
         }
@@ -264,11 +264,16 @@ function showStatus(html) {
         buildStage(st);
         readScroll(st);
         st.curYear = st.targetYear;
-        st.curAngle = angleFor(ratio(st.factor === "inc" ? "inc" : "wea", st.curYear));
-        render(st, st.curYear, st.curAngle);
+        measure(st);
+        render(st, st.curYear);
     });
+    // Ziel für die Schere aus dem Einstieg (intro.js)
+    window.introTarget = { fig: STAGES[0].fig, stage: STAGES[0].el, pin: () => STAGES[0].pin, pose: () => STAGES[0].pose };
+    window.dispatchEvent(new Event("introtarget"));
     window.addEventListener("scroll", () => STAGES.forEach(readScroll), { passive: true });
-    window.addEventListener("resize", () => { STAGES.forEach(st => { readScroll(st); st.dirty = true; }); });
+    const relayout = () => STAGES.forEach(st => { measure(st); readScroll(st); render(st, st.curYear); });
+    window.addEventListener("resize", relayout);
+    if (document.fonts) document.fonts.ready.then(relayout);
     requestAnimationFrame(tick);
 
     /* ---- Waffel: 100 Vermögensfranken, 50 geerbt ---- */

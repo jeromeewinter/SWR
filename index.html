@@ -4,28 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Swiss Wealth Report</title>
-  <link rel="stylesheet" href="/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="claude:search" content="Scroll-Story zu Einkommen und Vermögen in der Schweiz. Im Einstieg öffnet sich eine Schere, schneidet einer Linie entlang und zieht 1000er-Noten nach sich; danach dreht sie sich in die erste Grafik, wo die drei Klingen den Linien für Top 1 %, Top 10 % und untere Hälfte folgen.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
 
 
 </head>
 <body>
-<!-- gemeinsame Schere: goldene Klinge = Top 1 %, violette Klinge = untere Hälfte -->
+<!-- gemeinsame Schere: goldene Klinge = Top 1 %, rote Klinge = Top 10 %, violette Klinge = untere Hälfte.
+     Alle drei drehen um denselben Punkt (107.6 / 176.6). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <path id="scGold" fill="#e7b566" d="M67.2726,234.1626c3.7727,3.2043,9.4285,2.7441,12.633-1.0284,3.2044-3.7728,2.7437-9.4292-1.0291-12.6336-3.7728-3.2042-9.4285-2.743-12.6329,1.0298-3.2041,3.7727-2.7434,9.4278,1.029,12.6322ZM71.1075,244.6346c-3.8548-.2725-6.7807-2.2872-8.3164-4.0885-4.0237-3.4242-6.0943-6.9225-6.5312-10.5968-.4365-3.673.7702-7.4415,3.1272-11.3828,2.4007-4.014,6.3041-6.2255,10.2973-8.3358,4.0228-2.126,8.1416-4.1537,11.2199-7.7777,3.0605-3.6034,3.7778-7.5266,4.5831-11.5146.8024-3.9738,1.6934-8.004,5.2188-11.5615,1.6995-1.7148,3.448-2.9277,5.1662-3.7443,16.151-12.0914,40.8115-30.173,62.3486-45.151,10.7751-7.4935,20.7739-14.2135,28.5351-19.0194,3.8795-2.4022,7.2077-4.3308,9.7979-5.6389,1.2944-.6537,2.4136-1.1573,3.3298-1.4871.898-.3232,1.6607-.5026,2.2163-.4507l.9865.0921-.7426.6556-93.9857,82.9713c-5.123,5.4268-11.0827,13.0499-18.8309,22.1724-1.856,2.1855-2.2795,4.1937-2.0859,6.185.1986,2.0413,1.0352,4.0463,1.7594,6.2888.7143,2.2119,1.2931,4.5985.8548,7.2528-.4397,2.6614-1.891,5.5359-5.1224,8.7554-5.164,5.1447-9.9316,6.6509-13.8255,6.3757Z"/>
-    <path id="scPurple" fill="#806a8b" d="M58.5131,126.6281c3.2044-3.7726,8.8609-4.2334,12.6336-1.0291,3.7727,3.2044,4.2334,8.8608,1.0291,12.6336-3.2044,3.7728-8.8608,4.2336-12.6336,1.0291-3.7727-3.2044-4.2335-8.8608-1.0291-12.6336ZM60.6028,115.6748c-3.7599.8928-6.3212,3.3545-7.5451,5.3805-3.4165,4.0304-4.8937,7.8175-4.73,11.5141.1637,3.6952,1.9644,7.2187,4.9282,10.7267,3.0187,3.5726,7.2286,5.1231,11.5107,6.5594,4.3138,1.4469,8.7065,2.7812,12.3308,5.8593,3.6034,3.0605,4.9461,6.8159,6.3863,10.621,1.435,3.7915,2.9665,7.6244,7.0211,10.5645,1.9546,1.4172,3.8764,2.3311,5.7041,2.8588,17.895,9.318,45.1568,23.1701,68.8341,34.4649,11.8458,5.6508,22.8004,10.664,31.2371,14.1504,4.2171,1.7427,7.8136,3.1072,10.5813,3.9788,1.3831.4355,2.5691.7515,3.5266.9286.9384.1736,1.7201.2272,2.2601.0861l.9585-.2506-.839-.5268-106.1752-66.6662c-5.9338-4.5261-13.0487-11.0842-22.1712-18.8324-2.1853-1.8563-2.9282-3.7695-3.0594-5.7659-.1344-2.0466.3666-4.1604.7184-6.4907.3469-2.2984.5318-4.7471-.3304-7.2955-.8646-2.5551-2.7619-5.1568-6.4719-7.8109-5.9286-4.2411-10.8771-4.9559-14.6751-4.0541Z"/>
+    <path id="scGold" d="M67.2726,234.1626c3.7727,3.2043,9.4285,2.7441,12.633-1.0284,3.2044-3.7728,2.7437-9.4292-1.0291-12.6336-3.7728-3.2042-9.4285-2.743-12.6329,1.0298-3.2041,3.7727-2.7434,9.4278,1.029,12.6322ZM71.1075,244.6346c-3.8548-.2725-6.7807-2.2872-8.3164-4.0885-4.0237-3.4242-6.0943-6.9225-6.5312-10.5968-.4365-3.673.7702-7.4415,3.1272-11.3828,2.4007-4.014,6.3041-6.2255,10.2973-8.3358,4.0228-2.126,8.1416-4.1537,11.2199-7.7777,3.0605-3.6034,3.7778-7.5266,4.5831-11.5146.8024-3.9738,1.6934-8.004,5.2188-11.5615,1.6995-1.7148,3.448-2.9277,5.1662-3.7443,16.151-12.0914,40.8115-30.173,62.3486-45.151,10.7751-7.4935,20.7739-14.2135,28.5351-19.0194,3.8795-2.4022,7.2077-4.3308,9.7979-5.6389,1.2944-.6537,2.4136-1.1573,3.3298-1.4871.898-.3232,1.6607-.5026,2.2163-.4507l.9865.0921-.7426.6556-93.9857,82.9713c-5.123,5.4268-11.0827,13.0499-18.8309,22.1724-1.856,2.1855-2.2795,4.1937-2.0859,6.185.1986,2.0413,1.0352,4.0463,1.7594,6.2888.7143,2.2119,1.2931,4.5985.8548,7.2528-.4397,2.6614-1.891,5.5359-5.1224,8.7554-5.164,5.1447-9.9316,6.6509-13.8255,6.3757Z"/>
+    <path id="scPurple" d="M58.5131,126.6281c3.2044-3.7726,8.8609-4.2334,12.6336-1.0291,3.7727,3.2044,4.2334,8.8608,1.0291,12.6336-3.2044,3.7728-8.8608,4.2336-12.6336,1.0291-3.7727-3.2044-4.2335-8.8608-1.0291-12.6336ZM60.6028,115.6748c-3.7599.8928-6.3212,3.3545-7.5451,5.3805-3.4165,4.0304-4.8937,7.8175-4.73,11.5141.1637,3.6952,1.9644,7.2187,4.9282,10.7267,3.0187,3.5726,7.2286,5.1231,11.5107,6.5594,4.3138,1.4469,8.7065,2.7812,12.3308,5.8593,3.6034,3.0605,4.9461,6.8159,6.3863,10.621,1.435,3.7915,2.9665,7.6244,7.0211,10.5645,1.9546,1.4172,3.8764,2.3311,5.7041,2.8588,17.895,9.318,45.1568,23.1701,68.8341,34.4649,11.8458,5.6508,22.8004,10.664,31.2371,14.1504,4.2171,1.7427,7.8136,3.1072,10.5813,3.9788,1.3831.4355,2.5691.7515,3.5266.9286.9384.1736,1.7201.2272,2.2601.0861l.9585-.2506-.839-.5268-106.1752-66.6662c-5.9338-4.5261-13.0487-11.0842-22.1712-18.8324-2.1853-1.8563-2.9282-3.7695-3.0594-5.7659-.1344-2.0466.3666-4.1604.7184-6.4907.3469-2.2984.5318-4.7471-.3304-7.2955-.8646-2.5551-2.7619-5.1568-6.4719-7.8109-5.9286-4.2411-10.8771-4.9559-14.6751-4.0541Z"/>
+    <path id="scRed" fill-rule="evenodd" transform="translate(107.6 176.6) rotate(180) scale(.8065) translate(-164 -104.5)" d="M10 113C40 109 110 99 158 94.2C168 93.4 180 93.4 187 94.2C197 95.2 206 97 213 96.8C219.5 96 221 79.5 235 79.3C243 79 250 81 254 86C258 91 260 98 258.6 104C257.500 113 252 118.600 243 121C233 122.500 228 120 222 116C218.500 113 216 110.500 211 110C204 109.300 201 110 197 112.500C192 115.500 188 116.800 181 116.400C174 116 168 114.300 158 114.200C110 114.500 65 116.300 33 116.400C24 116.300 12 115.800 10 113ZM250 101A11.300 11.300 0 1 0 227.400 101A11.300 11.300 0 1 0 250 101Z"/>
   </defs>
 </svg>
 
-<header class="wrap">
-  <div class="hero">
-    <div>
-      <p class="kicker">Schweiz · Einkommen 1933–2024 · Vermögen 1980–2024</p>
-      <h1>SWISS<br>WEALTH<br>REP<span class="o-coin">O<img src="assets/coin.png" alt="" aria-hidden="true" width="600" height="600"></span>RT</h1>
+<!-- Diese Schere fährt durch den Einstieg und landet in der ersten Grafik (siehe intro.js) -->
+<svg class="flyer" id="flyer" aria-hidden="true" focusable="false"><g><use class="bl-t1" href="#scGold"/><use class="bl-b50" href="#scPurple"/><use class="bl-t10" href="#scRed"/></g></svg>
+
+<header class="intro" id="intro">
+  <div class="intro-stage">
+    <div class="intro-title">
+      <p class="intro-kicker">Schweiz · Vermögen 1980–2024 · Einkommen 1933–2024</p>
+      <h1>Swiss<br>Wealth<br>Report</h1>
+      <span class="intro-coin" aria-hidden="true"><img id="introCoin" src="assets/muenze-5fr.webp" alt=""></span>
     </div>
-    <p class="dek">Wie haben sich Löhne und Vermögen der <strong>unteren Hälfte</strong>, der <strong>Top 10 %</strong> und des <strong>obersten 1 %</strong> entwickelt? Scrolle durch neun Jahrzehnte. Die Schere zeigt, um welchen Faktor das oberste Prozent der unteren Hälfte voraus ist.</p>
+
+    <div class="intro-box" id="introBox">
+      <h2>Die Schweizer Schere</h2>
+      <p>Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi pretium tellus duis convallis tempus leo eu aenean sed diam.</p>
+    </div>
+
+    <div class="intro-strip" aria-hidden="true">
+      <div class="intro-money" id="introMoney"></div>
+      <div class="intro-cut" id="introCut"></div>
+    </div>
   </div>
 </header>
 
@@ -140,7 +155,6 @@
           <p class="span">2013 – 2024</p>
           <h3>Vermögen wächst, Lohn bleibt</h3>
           <p>Seit 1980 hat sich das Vermögen des <span class="c-t1">obersten 1 %</span> mehr als verdreifacht (+245 %). Sein Einkommen stieg im selben Zeitraum um 31 %. Bei der <span class="c-b50">unteren Hälfte</span> sind es +77 % beim Vermögen und +24 % beim Einkommen.</p>
-          <p>Die untere Grafik zeigt beides indexiert auf 1980 = 100. Die durchgezogenen Linien, das Vermögen, ziehen den gestrichelten, dem Einkommen, davon.</p>
         </div>
       </section>
       <section class="step" data-from="2024" data-to="2024">
@@ -247,37 +261,13 @@
 <footer class="wrap">
   <div class="source">
     <p>Quelle Einkommen und Vermögen: World Inequality Database (WID), Schweiz. Durchschnittliches Einkommen vor Steuern (aptinc) und durchschnittliches Nettovermögen (ahweal) pro Kopf, Erwachsene ab 20 Jahren, Einkommen und Vermögen von Paaren je hälftig aufgeteilt. Die Beträge sind Franken in konstanten Preisen, wie von der WID geliefert (Teuerung bereits abgezogen). Die Top 10 % schliessen das oberste 1 % ein. Vor 1980 liegen Einkommenswerte meist nur für jedes zweite Jahr vor, Lücken sind linear verbunden. Die Werte ab 2023 sowie viele Vermögensjahre sind Schätzungen der WID mit tiefer Datenqualität. Die Kaufkraft nach Abzug von Miete und Krankenkassenprämien ist in diesen Daten nicht enthalten.</p>
-    <p>Eigene Berechnungen: Faktor = Durchschnitt Top 1 % geteilt durch Durchschnitt untere Hälfte. «8.5-mal so viel» = Durchschnitt Top 1 % × 1 % der Bevölkerung geteilt durch Durchschnitt untere Hälfte × 50 %. Der Öffnungswinkel der Schere wächst mit der Wurzel des Faktors, damit auch kleine Abstände sichtbar bleiben. Die Skala der Einkommensgrafik ist anfangs logarithmisch: Gleiche Steigung bedeutet gleiches prozentuales Wachstum.</p>
+    <p>Eigene Berechnungen: Faktor = Durchschnitt Top 1 % geteilt durch Durchschnitt untere Hälfte. «8.5-mal so viel» = Durchschnitt Top 1 % × 1 % der Bevölkerung geteilt durch Durchschnitt untere Hälfte × 50 %. Die drei Klingen der Schere folgen den Linien: Jede Spitze steht auf der Höhe, die der Durchschnitt ihrer Gruppe im gewählten Jahr im Graphen hat. Beide Skalen sind logarithmisch: Gleiche Steigung bedeutet gleiches prozentuales Wachstum, und der Abstand zweier Linien entspricht dem Faktor zwischen ihnen. Je weiter die Schere offen ist, desto grösser ist also der Faktor, in beiden Teilen im gleichen Massstab. Die Skalen beginnen nicht bei null.</p>
     <p>Quellen Erbschaften: <a href="https://www.20min.ch/story/viele-erbschaften-so-kamen-die-superreichen-in-der-schweiz-zu-ihren-millionen-103152954" target="_blank" rel="noopener">20 Minuten</a> (Anteil geerbter Vermögensfranken, NZZ/Brülhart), <a href="https://www.srf.ch/news/erbschaften-in-der-schweiz-wie-vererbte-vermoegen-die-ungleichheit-beeinflussen" target="_blank" rel="noopener">SRF</a> (Erbsumme, Verteilung auf Erbende, schwedische Studie), <a href="https://www.watson.ch/wirtschaft/schweiz/225905078-die-vererbte-ungleichheit-was-die-zahlen-wirklich-zeigen" target="_blank" rel="noopener">watson</a> (Studie von Martínez und Baselgia, CESifo Working Paper 10993).</p>
   </div>
 </footer>
 
-<script>
-  /* Münze auf die Tintenmitte des O ausrichten (unabhängig von den Schriftmetriken) */
-  (function () {
-    const span = document.querySelector("h1 .o-coin");
-    if (!span) return;
-    const img = span.querySelector("img");
-    function place() {
-      const cs = getComputedStyle(span);
-      const ctx = document.createElement("canvas").getContext("2d");
-      ctx.font = cs.fontWeight + " " + parseFloat(cs.fontSize) + "px " + cs.fontFamily;
-      const m = ctx.measureText("O");
-      if (m.fontBoundingBoxDescent == null || !span.firstChild) return;
-      const r = document.createRange();
-      r.setStart(span.firstChild, 0); r.setEnd(span.firstChild, 1);
-      const rr = r.getBoundingClientRect(), sr = span.getBoundingClientRect();
-      const baseline = rr.bottom - m.fontBoundingBoxDescent;
-      const centre = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
-      img.style.top = (centre - sr.top) + "px";
-    }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener("resize", place);
-  })();
-</script>
-
-<script src="/script.js"></script>
+<script src="intro.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
