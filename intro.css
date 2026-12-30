@@ -1,5 +1,5 @@
 /* Einstieg: Titel, Schere, Geld. Farben --paper und --ink kommen aus style.css. */
-@font-face { font-family: "Urbanist"; src: url("assets/Urbanist-Variable.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "Urbanist"; src: url("assets/UncutSans-Variable.ttf") format("ttf"); font-weight: 100 700; font-display: swap; }
 :root { --rosa: #feeeed; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rosa: #3a2320; } }
 :root[data-theme="dark"] { --rosa: #3a2320; }
