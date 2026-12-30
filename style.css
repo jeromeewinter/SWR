@@ -37,7 +37,7 @@
     --night-fg: #EDF0F0;
     --night-muted: #98A3A9;
     --coin: #E8B83E;
-    --display: "Urbanist", "Uncut Sans", "Helvetica Neue", Arial, sans-serif;
+    --display: "Uncut Sans", "Helvetica Neue", Arial, sans-serif;
     --body: "Hedvig Letters Serif", Georgia, "Times New Roman", serif;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
@@ -94,9 +94,8 @@
     .ax text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
     .ax line { stroke: var(--rule); stroke-width: 1; }
     .ax .base { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-    .thread { fill: none; stroke-width: 1.3; stroke-dasharray: 4 3; }
     .guide { stroke-width: 1; stroke-dasharray: 2 4; opacity: .55; }
-    .thread.t1, .guide.t1 { stroke: var(--t1); } .thread.t10, .guide.t10 { stroke: var(--t10); } .thread.b50, .guide.b50 { stroke: var(--b50); }
+    .guide.t1 { stroke: var(--t1); } .guide.t10 { stroke: var(--t10); } .guide.b50 { stroke: var(--b50); }
     .cursor { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; opacity: .55; }
     .ln { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
     .ln.b50, .dot.b50 { stroke: var(--b50); } .ln.t10, .dot.t10 { stroke: var(--t10); } .ln.t1, .dot.t1 { stroke: var(--t1); }

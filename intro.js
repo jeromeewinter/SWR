@@ -86,7 +86,7 @@
   let k = 1, u = 1, run = 0, copies = 0;
   function layout() {
     k = strip.offsetHeight / 290;
-    u = coin.offsetWidth / 148;
+    u = coin.offsetWidth / 152;
     const width = strip.clientWidth / k;           // Fensterbreite in Entwurfseinheiten
     while (width > 1918 + copies * REPEAT) {
       copies++;

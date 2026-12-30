@@ -103,7 +103,6 @@ function showStatus(html) {
     </div>
     <svg class="fig" role="img" aria-label="Liniendiagramm ${st.title}. Links davon eine Schere mit drei Klingen, die zeigen, wie viel mal mehr das Top 1% und das Top 10% haben als die untere Hälfte.">
       <g class="plot"></g>
-      <g class="threads"></g>
       <g class="blades"><use class="bl-t1" href="#scGold"/><use class="bl-b50" href="#scPurple"/><use class="bl-t10" href="#scRed"/></g>
       <g class="tips">
         <text class="tiplabel lblTop" text-anchor="end"><tspan style="fill:var(--t1)">●</tspan> Top 1%</text>
@@ -121,7 +120,7 @@ function showStatus(html) {
         const q = c => st.el.querySelector(c);
         st.yearEl = q(".year"); st.xT1 = q(".xT1"); st.xT10 = q(".xT10");
         st.lv = [...st.el.querySelectorAll(".lv")];
-        st.fig = q(".fig"); st.plotEl = q(".plot"); st.threadEl = q(".threads"); st.bladesEl = q(".blades");
+        st.fig = q(".fig"); st.plotEl = q(".plot"); st.bladesEl = q(".blades");
         st.blade = { t1: q(".blades .bl-t1"), t10: q(".blades .bl-t10"), b50: q(".blades .bl-b50") };
         st.lblTop = q(".lblTop"); st.lblBot = q(".lblBot");
         if (st.alt) { st.fWea = q(".fWea"); st.fInc = q(".fInc"); }
@@ -191,18 +190,6 @@ function showStatus(html) {
         }
         st.lblTop.setAttribute("x", (tips.t1[0] - 12).toFixed(1)); st.lblTop.setAttribute("y", (tips.t1[1] - 14).toFixed(1));
         st.lblBot.setAttribute("x", (tips.b50[0] + 6).toFixed(1)); st.lblBot.setAttribute("y", (tips.b50[1] + 25).toFixed(1));
-        return tips;
-    }
-    // Faden von der Klingenspitze zum Frankenwert an der Achse, mit einer kleinen Schlaufe
-    function thread([x, y], xEnd, yEnd, at, dir) {
-        const d = xEnd - x, r = Math.min(5, d * 0.07), wave = Math.min(5, d * 0.05), n = 60;
-        let p = "";
-        for (let i = 0; i <= n; i++) {
-            const t = i / n, f = Math.min(1, Math.max(0, (t - at + 0.13) / 0.26)) * 2 * Math.PI;
-            const X = x + d * t + r * Math.sin(f) * 1.6, Y = y + (yEnd - y) * t * t * (3 - 2 * t) + dir * (wave * Math.sin(2 * Math.PI * t) - r * (1 - Math.cos(f)));
-            p += (i ? "L" : "M") + X.toFixed(1) + " " + Y.toFixed(1);
-        }
-        return p;
     }
 
     /* ---- Graph ---- */
@@ -233,9 +220,7 @@ function showStatus(html) {
         st.plotEl.innerHTML = s + guides + lines + dots;
 
         const index = indexAt(st.factor, yr);
-        const tips = drawScissors(st, index);
-        st.threadEl.innerHTML = [["t1", 0.62, 1], ["t10", 0.4, 1], ["b50", 0.55, -1]]
-            .map(([k, at, dir]) => `<path class="thread ${k}" d="${thread(tips[k], x0 - 5, y[k], at, dir)}"/>`).join("");
+        drawScissors(st, index);
 
         st.yearEl.textContent = Math.round(yr);
         st.xT1.textContent = times(index.t1);

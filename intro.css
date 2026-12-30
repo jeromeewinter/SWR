@@ -1,5 +1,4 @@
 /* Einstieg: Titel, Schere, Geld. Farben --paper und --ink kommen aus style.css. */
-@font-face { font-family: "Urbanist"; src: url("assets/UncutSans-Variable.ttf") format("ttf"); font-weight: 100 700; font-display: swap; }
 :root { --rosa: #feeeed; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rosa: #3a2320; } }
 :root[data-theme="dark"] { --rosa: #3a2320; }
@@ -12,8 +11,8 @@ body { margin: 0; }
 .flyer g { will-change: transform; }
 /* Solange die Schere unterwegs ist, bleibt ihr Platz in der ersten Grafik leer */
 .is-flying #stageA .blades { visibility: hidden; }
-#stageA .threads, #stageA .tips { transition: opacity .35s; }
-.is-flying #stageA .threads, .is-flying #stageA .tips { opacity: 0; transition: none; }
+#stageA .tips { transition: opacity .35s; }
+.is-flying #stageA .tips { opacity: 0; transition: none; }
 
 /* ---- Bühne ----
    Alle Masse sind Einheiten des Entwurfs (1918 × 1210).
@@ -30,17 +29,17 @@ body { margin: 0; }
 }
 
 /* ---- Titel ---- */
-.intro-title { position: absolute; left: 0; top: var(--top); text-transform: uppercase; font-family: "Urbanist", "Helvetica Neue", Arial, sans-serif; }
+.intro-title { position: absolute; left: 0; top: var(--top); text-transform: uppercase; font-family: "Uncut Sans", "Helvetica Neue", Arial, sans-serif; }
 .intro-kicker { position: absolute; left: calc(52 * var(--u)); top: calc(103 * var(--u)); margin: 0; font-size: calc(39.5 * var(--u)); line-height: 1.3; font-weight: 500; white-space: nowrap; }
-.intro h1 { position: absolute; left: calc(41 * var(--u)); top: calc(182 * var(--u)); margin: 0; font-size: calc(305.5 * var(--u)); line-height: .7987; font-weight: 650; font-stretch: normal; letter-spacing: 0; white-space: nowrap; }
+.intro h1 { position: absolute; left: calc(44 * var(--u)); top: calc(182 * var(--u)); margin: 0; font-size: calc(305.5 * var(--u)); line-height: .7987; font-weight: 700; font-stretch: normal; letter-spacing: 0; white-space: nowrap; }
 
 /* Münze im O: der Rahmen staucht sie leicht auf die Form des O, gedreht wird nur das Bild */
-.intro-coin { position: absolute; left: calc(677 * var(--u)); top: calc(791.5 * var(--u)); width: calc(148 * var(--u)); height: calc(148 * var(--u)); transform: translate(-50%, -50%) scaleX(.925); }
+.intro-coin { position: absolute; left: calc(723.5 * var(--u)); top: calc(796.5 * var(--u)); width: calc(152 * var(--u)); height: calc(152 * var(--u)); transform: translate(-50%, -50%) scaleX(.86); }
 .intro-coin img { display: block; width: 100%; height: 100%; filter: contrast(1.15); will-change: transform; }
 
 /* ---- Textkasten ---- */
 .intro-box { position: absolute; right: calc(49 * var(--u)); bottom: calc(var(--top) + 305 * var(--u)); width: max(573 * var(--u), 260px); padding: calc(20 * var(--u)); background: var(--rosa); opacity: 0; will-change: transform, opacity; }
-.intro-box h2 { margin: 0 0 calc(10 * var(--u)); font: 500 max(41 * var(--u), 17px)/1.2 "Urbanist", "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; }
+.intro-box h2 { margin: 0 0 calc(10 * var(--u)); font: 500 max(41 * var(--u), 17px)/1.2 "Uncut Sans", "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; }
 .intro-box p { margin: 0; font: max(26.4 * var(--u), 13px)/1.3 "Hedvig Letters Serif", Georgia, serif; font-optical-sizing: none; font-variation-settings: "opsz" 24; }
 
 /* ---- Schere, Schnittlinie, Geld ---- */
@@ -56,7 +55,7 @@ body { margin: 0; }
 
 /* ---- Hochformat: Titel über die ganze Breite, Text darunter, Geld unten ---- */
 @media (max-aspect-ratio: 5/4) {
-  .intro { --u: min(100vw / 1264, 100svh / 1900); --k: calc(var(--u) * 1.8); }
+  .intro { --u: min(100vw / 1300, 100svh / 1900); --k: calc(var(--u) * 1.8); }
   .intro-stage { --top: 0px; }
   .intro-strip { top: auto; bottom: 4svh; }
   .intro-box { left: 16px; right: 16px; width: auto; max-width: 560px; bottom: calc(4svh + 300 * var(--k)); padding: 14px 16px; }
