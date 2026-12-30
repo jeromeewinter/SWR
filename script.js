@@ -1,11 +1,5 @@
 const API = "https://swr.inexomit.myhostpoint.ch/unload.php?category=";
 const CATS = { inc: { b50: "inc_value_fifty", t10: "inc_value_ten", t1: "inc_value_one" }, wea: { b50: "wlth_value_fifty", t10: "wlth_value_ten", t1: "wlth_value_one" } };
-// Kopie der Reihen aus DATA/, falls die Datenbank nicht erreichbar ist
-async function loadLocal() {
-    const res = await fetch("DATA/reihen.json");
-    if (!res.ok) throw new Error("HTTP " + res.status + " bei DATA/reihen.json");
-    return res.json();
-}
 async function loadData() {
     const out = { inc: {}, wea: {} };
     const jobs = [["inc", "inc_value"], ["wea", "wlth_value"]].map(async ([k, cat]) => {
@@ -36,10 +30,7 @@ function showStatus(html) {
     showStatus("Daten werden geladen …");
     let D;
     try {
-        D = await loadData().catch(e => {
-            console.warn("Datenbank nicht erreichbar, verwende DATA/reihen.json:", e);
-            return loadLocal();
-        });
+        D = await loadData();
     } catch (e) {
         console.error("Daten konnten nicht aus der Datenbank geladen werden:", e);
         showStatus("<b>Daten konnten nicht geladen werden.</b><br>Die Datenbank unter swr.inexomit.myhostpoint.ch ist nicht erreichbar oder liefert keine gültigen Daten.<br><small>" + String(e.message || e) + "</small>");
@@ -110,11 +101,11 @@ function showStatus(html) {
       <div class="year">${st.y0}</div>
       <div class="mode">${st.mode}</div>
       <svg class="scissors" viewBox="30 62 240 232" role="img" aria-label="Schere, deren Öffnung den Abstand zwischen dem obersten 1 % und der unteren Hälfte zeigt">
-        <use class="gTop bl-t1" href="#scGold"/>
-        <use class="gBot bl-b50" href="#scPurple"/>
-        <use class="gMid bl-t10" href="#scRed"/>
-        <text class="tiplabel lblTop" text-anchor="end" style="fill:var(--ink)"><tspan style="fill:var(--t1)">●</tspan> Top 1 %</text>
-        <text class="tiplabel lblBot" text-anchor="end" style="fill:var(--ink)"><tspan style="fill:var(--b50)">●</tspan> Untere Hälfte</text>
+        <use class="gTop" href="#scGold"/>
+        <use class="gBot" href="#scPurple"/>
+        <circle class="pin" cx="107.6" cy="176.6" r="5"/>
+        <text class="tiplabel lblTop" text-anchor="end" style="fill:var(--ink)"><tspan style="fill:#e7b566">●</tspan> Top 1 %</text>
+        <text class="tiplabel lblBot" text-anchor="end" style="fill:var(--ink)"><tspan style="fill:#806a8b">●</tspan> Untere Hälfte</text>
       </svg>
       <div class="factor"><b class="factorV">–</b><span>so viel</span></div>
       <p class="factor-note"></p>
@@ -135,7 +126,7 @@ function showStatus(html) {
         st.modeEl = st.el.querySelector(".mode");
         st.factorEl = st.el.querySelector(".factorV");
         st.noteEl = st.el.querySelector(".factor-note");
-        st.gTop = st.el.querySelector(".gTop"); st.gBot = st.el.querySelector(".gBot"); st.gMid = st.el.querySelector(".gMid");
+        st.gTop = st.el.querySelector(".gTop"); st.gBot = st.el.querySelector(".gBot");
         st.lblTop = st.el.querySelector(".lblTop"); st.lblBot = st.el.querySelector(".lblBot");
         st.panelEls = [...st.el.querySelectorAll(".panel")].map((el, i) => ({
             svg: el.querySelector("svg"), lv: [...el.querySelectorAll(".lv")], spec: st.panels[i]
@@ -147,7 +138,7 @@ function showStatus(html) {
     /* ---- Schere ---- */
     /* Geometrie der Schere (aus dem SVG gemessen): Drehpunkt, Winkel und Länge der Klingenspitzen */
     const PX = 107.6, PY = 176.6, RREF = 430;
-    const GOLD = { a: -37.26, len: 120.0 }, PURPLE = { a: 28.07, len: 120.1 }, RED = { a: -3.2 };
+    const GOLD = { a: -37.26, len: 120.0 }, PURPLE = { a: 28.07, len: 120.1 };
     const MAXA = PURPLE.a - GOLD.a, BIS = (GOLD.a + PURPLE.a) / 2;
     const ratio = (type, yr) => {
         const b = valAt(D[type].b50, yr), t = valAt(D[type].t1, yr);
@@ -158,12 +149,6 @@ function showStatus(html) {
         const ag = BIS - angle / 2, ap = BIS + angle / 2;
         st.gTop.setAttribute("transform", `rotate(${(ag - GOLD.a).toFixed(2)} ${PX} ${PY})`);
         st.gBot.setAttribute("transform", `rotate(${(ap - PURPLE.a).toFixed(2)} ${PX} ${PY})`);
-        // Rote Klinge (Top 10 %): liegt zwischen den beiden, nach derselben Wurzel-Skala
-        const type = st.factor === "inc" ? "inc" : "wea";
-        const share = Math.sqrt(valAt(D[type].t10, st.curYear) / valAt(D[type].t1, st.curYear)) || 0;
-        const ar = ap - angle * share;
-        st.gMid.setAttribute("transform", `rotate(${(ar - RED.a).toFixed(2)} ${PX} ${PY})`);
-        st.pose = { t1: ag, t10: ar, b50: ap };
         const tip = (blade, al) => [PX + blade.len * Math.cos(al * Math.PI / 180), PY + blade.len * Math.sin(al * Math.PI / 180)];
         const [gx, gy] = tip(GOLD, ag), [qx, qy] = tip(PURPLE, ap);
         st.lblTop.setAttribute("x", (gx + 8).toFixed(1)); st.lblTop.setAttribute("y", (gy - 12).toFixed(1));
@@ -266,9 +251,6 @@ function showStatus(html) {
         st.curAngle = angleFor(ratio(st.factor === "inc" ? "inc" : "wea", st.curYear));
         render(st, st.curYear, st.curAngle);
     });
-    // Ziel für die Schere aus dem Einstieg (intro.js)
-    window.introTarget = { svg: STAGES[0].el.querySelector(".scissors"), stage: STAGES[0].el, pose: () => STAGES[0].pose };
-    window.dispatchEvent(new Event("introtarget"));
     window.addEventListener("scroll", () => STAGES.forEach(readScroll), { passive: true });
     window.addEventListener("resize", () => { STAGES.forEach(st => { readScroll(st); st.dirty = true; }); });
     requestAnimationFrame(tick);
